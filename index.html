@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewCraft — Premium Coffee Experience</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   BREWCRAFT — CINEMATIC LUXURY CSS DESIGN SYSTEM
+═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS VARIABLES ── */
+:root {
+  --black:       #0f0b08;
+  --dark:        #1b140f;
+  --brown:       #2c1d14;
+  --gold:        #c08b5c;
+  --gold-light:  #d4a87a;
+  --gold-dim:    rgba(192,139,92,.18);
+  --gold-glow:   rgba(192,139,92,.35);
+  --cream:       #f2e6d9;
+  --white:       #ffffff;
+  --glass:       rgba(27,20,15,.72);
+  --glass-mid:   rgba(44,29,20,.55);
+  --font-display:'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body:   'Poppins', sans-serif;
+  --ease:        cubic-bezier(.4,0,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --radius:      14px;
+  --transition:  .38s var(--ease);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+img { max-width: 100%; display: block; }
+::selection { background: var(--gold); color: var(--black); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* ── GRAIN OVERLAY ── */
+.grain-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: .55;
+}
+
+/* ══════════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════════ */
+#loader {
+  position: fixed; inset: 0; z-index: 99999;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--cream); letter-spacing: .06em;
+  margin-bottom: 2rem;
+  animation: loaderPulse 1.4s ease-in-out infinite;
+}
+@keyframes loaderPulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+.loader-bar {
+  width: 200px; height: 2px;
+  background: rgba(192,139,92,.2);
+  border-radius: 10px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  animation: loaderFill 2s ease forwards;
+}
+@keyframes loaderFill { to { width: 100%; } }
+
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+.luxury-navbar {
+  background: rgba(15,11,8,.0) !important;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  padding: 1.3rem 0;
+  transition: all .45s var(--ease);
+  z-index: 1050;
+}
+.luxury-navbar.scrolled {
+  background: rgba(15,11,8,.94) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: rgba(192,139,92,.14);
+  padding: .8rem 0;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+}
+.luxury-logo {
+  font-family: var(--font-display);
+  font-size: 1.65rem; font-weight: 700;
+  color: var(--cream) !important;
+  letter-spacing: .04em;
+  display: flex; align-items: center; gap: .45rem;
+  transition: var(--transition);
+}
+.luxury-logo:hover { color: var(--gold) !important; }
+.logo-icon { font-size: 1.4rem; }
+.luxury-navbar .nav-link {
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(242,230,217,.75) !important;
+  padding: .45rem 1rem !important;
+  position: relative; transition: var(--transition);
+}
+.luxury-navbar .nav-link::after {
+  content: '';
+  position: absolute; bottom: 0; left: 1rem; right: 1rem;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: var(--transition);
+}
+.luxury-navbar .nav-link.active,
+.luxury-navbar .nav-link:hover { color: var(--gold) !important; }
+.luxury-navbar .nav-link.active::after,
+.luxury-navbar .nav-link:hover::after { transform: scaleX(1); }
+.luxury-navbar .navbar-toggler {
+  border: 1px solid rgba(192,139,92,.35);
+  padding: .4rem .55rem; background: transparent;
+}
+.hamburger-icon {
+  display: flex; flex-direction: column; gap: 5px;
+  width: 22px;
+}
+.hamburger-icon span {
+  display: block; height: 1.5px; background: var(--gold);
+  transition: var(--transition);
+}
+.navbar-toggler:not(.collapsed) .hamburger-icon span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.navbar-toggler:not(.collapsed) .hamburger-icon span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar-toggler:not(.collapsed) .hamburger-icon span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── BUTTONS ── */
+.btn-luxury {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--black) !important;
+  font-family: var(--font-body); font-size: .72rem;
+  font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  padding: .85rem 2.2rem; border: none; border-radius: var(--radius);
+  position: relative; overflow: hidden; transition: var(--transition);
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.btn-luxury::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,.18); opacity: 0;
+  transition: var(--transition);
+}
+.btn-luxury:hover { transform: translateY(-3px); box-shadow: 0 14px 45px var(--gold-glow); color: var(--black) !important; }
+.btn-luxury:hover::before { opacity: 1; }
+
+.btn-luxury-outline {
+  background: transparent; color: var(--cream) !important;
+  font-family: var(--font-body); font-size: .72rem;
+  font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  padding: .82rem 2.1rem;
+  border: 1px solid rgba(192,139,92,.5); border-radius: var(--radius);
+  transition: var(--transition); display: inline-flex; align-items: center; gap: .4rem;
+}
+.btn-luxury-outline:hover { border-color: var(--gold); color: var(--gold) !important; transform: translateY(-3px); box-shadow: 0 10px 35px var(--gold-dim); }
+
+.btn-luxury-dark {
+  background: var(--black); color: var(--cream) !important;
+  font-family: var(--font-body); font-size: .72rem;
+  font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  padding: .82rem 2.1rem;
+  border: 1px solid rgba(192,139,92,.3); border-radius: var(--radius);
+  transition: var(--transition); display: inline-flex; align-items: center; gap: .4rem;
+}
+.btn-luxury-dark:hover { background: var(--gold); color: var(--black) !important; border-color: var(--gold); transform: translateY(-3px); }
+
+.btn-outline-gold {
+  background: transparent; color: var(--gold) !important;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: .75rem 1.8rem;
+  border: 1px solid rgba(192,139,92,.4); border-radius: var(--radius);
+  transition: var(--transition); display: inline-block;
+}
+.btn-outline-gold:hover { background: var(--gold); color: var(--black) !important; border-color: var(--gold); transform: translateY(-2px); }
+
+/* ── UTILITY ── */
+.section-eyebrow {
+  font-family: var(--font-body); font-size: .68rem;
+  font-weight: 600; letter-spacing: .38em; text-transform: uppercase;
+  color: rgba(192,139,92,.75); display: block; margin-bottom: .65rem;
+}
+.section-eyebrow.gold { color: var(--gold); }
+.section-heading {
+  font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; line-height: 1.12;
+}
+.section-heading.light { color: var(--cream); }
+.section-heading.dark { color: var(--black); }
+.section-body { font-size: .9rem; color: rgba(242,230,217,.65); line-height: 1.85; }
+.section-body.dark { color: rgba(15,11,8,.65); }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(36px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
+.hero-section {
+  min-height: 100vh;
+  background:
+    linear-gradient(160deg, rgba(15,11,8,.97) 0%, rgba(27,20,15,.9) 45%, rgba(44,29,20,.92) 100%),
+    url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80') center/cover no-repeat;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-bg-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 65% 50%, rgba(192,139,92,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+/* Particles */
+.ambient-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ambient-particles::before, .ambient-particles::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  animation: particleDrift 12s ease-in-out infinite alternate;
+}
+.ambient-particles::before { width: 500px; height: 500px; top: -100px; right: -100px; background: radial-gradient(circle, rgba(192,139,92,.07) 0%, transparent 70%); }
+.ambient-particles::after { width: 350px; height: 350px; bottom: -80px; left: -80px; background: radial-gradient(circle, rgba(192,139,92,.05) 0%, transparent 70%); animation-delay: -5s; }
+@keyframes particleDrift {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(30px,-20px) scale(1.1); }
+}
+
+.hero-text-col { padding-top: 7rem; padding-bottom: 4rem; }
+.hero-eyebrow {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: var(--gold); display: flex; align-items: center; gap: .8rem;
+  margin-bottom: 1.2rem; opacity: 0;
+  animation: fadeInUp .8s var(--ease) .3s both;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-weight: 700; line-height: 1.06; color: var(--cream);
+  opacity: 0; animation: fadeInUp .9s var(--ease) .5s both;
+}
+.hero-accent {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--cream) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: .92rem; color: rgba(242,230,217,.65);
+  line-height: 1.85; margin-top: 1.2rem;
+  max-width: 400px;
+  opacity: 0; animation: fadeInUp .9s var(--ease) .7s both;
+}
+.hero-text-col .btn-luxury { opacity: 0; animation: fadeInUp .9s var(--ease) .9s both; }
+.hero-stats {
+  display: flex; align-items: center; gap: 2.2rem;
+  opacity: 0; animation: fadeInUp .9s var(--ease) 1.1s both;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  display: block; font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-size: .65rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(242,230,217,.5); margin-top: .25rem;
+}
+.stat-divider { width: 1px; height: 44px; background: rgba(192,139,92,.25); }
+
+/* Hero Image */
+.hero-image-col { display: flex; justify-content: center; align-items: center; padding-top: 7rem; }
+.coffee-cup-wrap {
+  position: relative; width: 360px; max-width: 100%;
+  opacity: 0; animation: fadeInRight 1s var(--ease) .6s both;
+}
+.cup-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,139,92,.22) 0%, transparent 70%);
+  filter: blur(40px); pointer-events: none;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: .7; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 1;  transform: translate(-50%,-50%) scale(1.12); }
+}
+.hero-coffee-img {
+  width: 100%; border-radius: 24px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 60px rgba(192,139,92,.15);
+  filter: brightness(.9) contrast(1.05) saturate(.9);
+}
+
+/* STEAM */
+.steam-container {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 100px; pointer-events: none;
+}
+.steam {
+  position: absolute; bottom: 0;
+  width: 10px; border-radius: 50px;
+  background: rgba(255,255,255,.22);
+  filter: blur(7px);
+  animation: steamRise 3s ease-in-out infinite;
+}
+.steam1 { left: 20%; width: 9px; height: 55px; animation-delay: 0s; animation-duration: 3s; }
+.steam2 { left: 38%; width: 11px; height: 70px; animation-delay: .6s; animation-duration: 3.4s; }
+.steam3 { left: 57%; width: 8px; height: 50px; animation-delay: 1.1s; animation-duration: 2.9s; }
+.steam4 { left: 75%; width: 10px; height: 62px; animation-delay: 1.7s; animation-duration: 3.6s; }
+@keyframes steamRise {
+  0%   { transform: translateY(0) translateX(0) scaleX(1);   opacity: 0; }
+  15%  { opacity: .6; }
+  50%  { transform: translateY(-45px) translateX(12px) scaleX(1.5); opacity: .35; }
+  85%  { opacity: .1; }
+  100% { transform: translateY(-90px) translateX(-6px) scaleX(.7); opacity: 0; }
+}
+
+/* Floating beans */
+.floating-beans { position: absolute; inset: 0; pointer-events: none; }
+.bean-float {
+  position: absolute; border-radius: 50%;
+  object-fit: cover; opacity: .6;
+  animation: beanFloat 6s ease-in-out infinite;
+}
+.b1 { width: 64px; height: 64px; top: -12px; right: -12px; animation-delay: 0s; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.b2 { width: 48px; height: 48px; bottom: 20px; left: -16px; animation-delay: 1.5s; box-shadow: 0 8px 25px rgba(0,0,0,.4); }
+@keyframes beanFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(12deg); }
+}
+
+/* Scroll indicator */
+.hero-scroll-indicator {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  opacity: 0; animation: fadeInUp .8s ease 1.6s both;
+}
+.hero-scroll-indicator span {
+  font-size: .62rem; letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(192,139,92,.6);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLineAnim 2s ease-in-out infinite;
+}
+@keyframes scrollLineAnim {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50%      { transform: scaleY(.5); opacity: .3; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ══════════════════════════════════════════
+   CINEMATIC VIDEO SECTION
+══════════════════════════════════════════ */
+.cinematic-video-section {
+  position: relative; min-height: 70vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.video-background {
+  position: absolute; inset: 0;
+}
+.video-background video {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.5) saturate(.7);
+}
+.video-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(15,11,8,.7) 0%, rgba(15,11,8,.25) 50%, rgba(15,11,8,.7) 100%);
+  z-index: 1;
+}
+.video-content {
+  position: relative; z-index: 2; text-align: center;
+}
+.video-text-wrap { padding: 5rem 0; }
+.video-eyebrow {
+  font-size: .68rem; font-weight: 600;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 1rem;
+}
+.video-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700;
+  color: var(--white); line-height: 1.08; margin-bottom: 1rem;
+}
+.video-divider {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.2rem auto;
+}
+.video-sub {
+  font-size: .92rem; color: rgba(255,255,255,.65); max-width: 420px;
+  margin: 0 auto 2rem; line-height: 1.85;
+}
+.btn-play-video {
+  background: rgba(192,139,92,.15);
+  border: 1px solid rgba(192,139,92,.45);
+  color: var(--cream); font-family: var(--font-body);
+  font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  padding: .9rem 2.2rem; border-radius: 50px;
+  display: inline-flex; align-items: center; gap: .7rem;
+  cursor: pointer; transition: var(--transition);
+  backdrop-filter: blur(12px);
+}
+.btn-play-video i { font-size: 1.3rem; color: var(--gold); }
+.btn-play-video:hover {
+  background: rgba(192,139,92,.25); border-color: var(--gold);
+  transform: translateY(-3px); box-shadow: 0 12px 40px rgba(192,139,92,.25);
+}
+
+/* ══════════════════════════════════════════
+   ABOUT SECTION
+══════════════════════════════════════════ */
+.about-section {
+  padding: 7rem 0;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.about-section::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.about-features {
+  list-style: none; padding: 0; margin-top: 1.5rem;
+}
+.about-features li {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: .87rem; color: rgba(15,11,8,.7);
+  margin-bottom: .65rem; font-weight: 500;
+}
+.about-features li i { color: var(--gold); font-size: 1rem; }
+.about-image-wrap { position: relative; display: inline-block; }
+.about-img-circle {
+  width: 340px; height: 340px; border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(192,139,92,.4);
+  box-shadow: 0 30px 80px rgba(0,0,0,.2), 0 0 60px rgba(192,139,92,.1);
+}
+.about-img-circle img { width: 100%; height: 100%; object-fit: cover; }
+.about-float-badge {
+  position: absolute; bottom: 20px; right: -20px;
+  background: var(--black);
+  border: 1px solid rgba(192,139,92,.3);
+  border-radius: 16px; padding: 1rem 1.4rem;
+  text-align: center; min-width: 120px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+.badge-num {
+  display: block; font-family: var(--font-display);
+  font-size: 1.8rem; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.badge-txt {
+  font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(242,230,217,.6); margin-top: .3rem; display: block;
+}
+.about-deco-ring {
+  position: absolute; top: -20px; left: -20px;
+  width: 380px; height: 380px; border-radius: 50%;
+  border: 1px dashed rgba(192,139,92,.2);
+  pointer-events: none;
+  animation: deco-spin 20s linear infinite;
+}
+@keyframes deco-spin { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════
+   COUNTER SECTION
+══════════════════════════════════════════ */
+.counter-section {
+  padding: 5rem 0;
+  background: var(--dark);
+  position: relative; overflow: hidden;
+}
+.counter-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(192,139,92,.07) 0%, transparent 65%);
+}
+.counter-card {
+  background: rgba(44,29,20,.55);
+  border: 1px solid rgba(192,139,92,.15);
+  border-radius: 16px; padding: 2.5rem 1.5rem;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.counter-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: var(--transition);
+}
+.counter-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 40px var(--gold-dim); border-color: rgba(192,139,92,.35); }
+.counter-card:hover::before { opacity: 1; }
+.counter-card i {
+  font-size: 2.2rem; color: var(--gold);
+  margin-bottom: 1rem; display: block;
+}
+.counter-number {
+  font-family: var(--font-display);
+  font-size: 3rem; font-weight: 700;
+  color: var(--cream); line-height: 1;
+}
+.counter-suffix {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 600;
+  color: var(--gold); line-height: 1;
+}
+.counter-card p {
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(242,230,217,.5); margin-top: .6rem; margin-bottom: 0;
+}
+
+/* ══════════════════════════════════════════
+   SPECIALS / MENU SECTION
+══════════════════════════════════════════ */
+.specials-section {
+  padding: 7rem 0;
+  background: var(--black);
+  position: relative;
+}
+.specials-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(192,139,92,.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.menu-card {
+  background: rgba(27,20,15,.9);
+  border: 1px solid rgba(192,139,92,.14);
+  border-radius: 20px; overflow: hidden;
+  transition: var(--transition);
+  height: 100%;
+}
+.menu-card:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 50px var(--gold-dim); border-color: rgba(192,139,92,.35); }
+.menu-card.featured { border-color: rgba(192,139,92,.4); box-shadow: 0 20px 60px var(--gold-dim); }
+.menu-card-img-wrap {
+  position: relative; height: 230px; overflow: hidden;
+}
+.menu-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.menu-card:hover .menu-card-img-wrap img { transform: scale(1.06); }
+.menu-card-overlay {
+  position: absolute; inset: 0;
+  background: rgba(15,11,8,.65); display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: var(--transition);
+}
+.menu-card:hover .menu-card-overlay { opacity: 1; }
+.menu-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: rgba(27,20,15,.9);
+  border: 1px solid rgba(192,139,92,.3);
+  border-radius: 50px; padding: .3rem .9rem;
+  font-size: .63rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--cream);
+}
+.gold-badge { background: var(--gold); color: var(--black) !important; border-color: var(--gold); }
+.menu-card-body { padding: 1.6rem; }
+.menu-card-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: .6rem;
+}
+.menu-card-top h5 {
+  font-family: var(--font-display); font-size: 1.3rem;
+  font-weight: 600; color: var(--cream); margin: 0;
+}
+.menu-price {
+  font-family: var(--font-display); font-size: 1.3rem;
+  font-weight: 700; color: var(--gold);
+}
+.menu-card-body p { font-size: .83rem; color: rgba(242,230,217,.55); line-height: 1.7; margin-bottom: .9rem; }
+.menu-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.menu-tags span {
+  font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(192,139,92,.12);
+  border: 1px solid rgba(192,139,92,.2);
+  color: var(--gold); border-radius: 50px; padding: .2rem .7rem;
+}
+.menu-stars i { color: var(--gold); font-size: .8rem; }
+
+/* ══════════════════════════════════════════
+   PROCESS SECTION
+══════════════════════════════════════════ */
+.process-section {
+  padding: 7rem 0;
+  background: var(--dark);
+  position: relative; overflow: hidden;
+}
+.process-timeline { position: relative; }
+.process-timeline::before {
+  content: '';
+  position: absolute; top: 52px; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192,139,92,.3), var(--gold), rgba(192,139,92,.3), transparent);
+}
+.process-step { padding: 1rem; }
+.process-card {
+  background: rgba(44,29,20,.6);
+  border: 1px solid rgba(192,139,92,.15);
+  border-radius: 18px; padding: 2rem 1.2rem;
+  text-align: center;
+  transition: var(--transition); position: relative;
+  backdrop-filter: blur(10px);
+}
+.process-card:hover { transform: translateY(-6px); border-color: rgba(192,139,92,.4); box-shadow: 0 20px 60px rgba(0,0,0,.4), 0 0 35px var(--gold-dim); }
+.process-icon {
+  font-size: 2.4rem; margin-bottom: 1rem;
+  display: block; filter: drop-shadow(0 4px 12px rgba(192,139,92,.3));
+}
+.process-card h5 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
+  color: var(--cream); margin-bottom: .5rem;
+}
+.process-card p { font-size: .78rem; color: rgba(242,230,217,.5); line-height: 1.65; margin: 0; }
+
+/* ══════════════════════════════════════════
+   FEATURES SECTION
+══════════════════════════════════════════ */
+.features-section {
+  padding: 7rem 0;
+  background: var(--black);
+}
+.feature-card {
+  background: rgba(27,20,15,.9);
+  border: 1px solid rgba(192,139,92,.12);
+  border-radius: 18px; padding: 2.5rem 2rem;
+  text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden; height: 100%;
+}
+.feature-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: var(--transition);
+}
+.feature-card:hover { transform: translateY(-7px); box-shadow: 0 25px 70px rgba(0,0,0,.5), 0 0 40px var(--gold-dim); border-color: rgba(192,139,92,.3); }
+.feature-card:hover::after { transform: scaleX(1); }
+.feature-icon { font-size: 2.6rem; margin-bottom: 1.2rem; display: block; }
+.feature-card h5 {
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+  color: var(--cream); margin-bottom: .6rem;
+}
+.feature-card p { font-size: .83rem; color: rgba(242,230,217,.55); line-height: 1.7; margin: 0; }
+
+/* ══════════════════════════════════════════
+   SUBSCRIPTION SECTION
+══════════════════════════════════════════ */
+.subscription-section {
+  padding: 7rem 0;
+  background: var(--dark);
+  position: relative; overflow: hidden;
+}
+.subscription-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(192,139,92,.07) 0%, transparent 60%);
+}
+.subscription-card {
+  background: rgba(44,29,20,.7);
+  border: 1px solid rgba(192,139,92,.15);
+  border-radius: 22px; padding: 2.8rem 2rem;
+  text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden; height: 100%;
+}
+.subscription-card.featured-plan {
+  background: rgba(44,29,20,.95);
+  border-color: rgba(192,139,92,.45);
+  box-shadow: 0 0 60px var(--gold-dim);
+  transform: translateY(-8px);
+}
+.subscription-card:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 50px var(--gold-dim); }
+.subscription-card.featured-plan:hover { transform: translateY(-12px); }
+.plan-badge {
+  display: inline-block;
+  font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  background: rgba(192,139,92,.15); color: var(--gold);
+  border: 1px solid rgba(192,139,92,.3); border-radius: 50px;
+  padding: .3rem .9rem; margin-bottom: 1.2rem;
+}
+.plan-badge.gold { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.subscription-card h4 {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 1rem;
+}
+.plan-price {
+  font-family: var(--font-display); font-size: 3.2rem; font-weight: 700;
+  color: var(--gold); line-height: 1; margin-bottom: 1.6rem;
+}
+.plan-price span { font-size: 1.1rem; color: rgba(242,230,217,.5); font-weight: 400; }
+.plan-features {
+  list-style: none; padding: 0; margin-bottom: 2rem; text-align: left;
+}
+.plan-features li {
+  font-size: .85rem; color: rgba(242,230,217,.65);
+  padding: .5rem 0; border-bottom: 1px solid rgba(192,139,92,.08);
+  display: flex; align-items: center; gap: .7rem;
+}
+.plan-features li i { font-size: .9rem; }
+.plan-features li .bi-check-circle { color: var(--gold); }
+.plan-features li .bi-x-circle { color: rgba(242,230,217,.25); }
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS SECTION
+══════════════════════════════════════════ */
+.testimonials-section {
+  padding: 7rem 0;
+  background: var(--black);
+}
+.testimonial-card {
+  background: rgba(27,20,15,.9);
+  border: 1px solid rgba(192,139,92,.14);
+  border-radius: 20px; padding: 2.2rem;
+  transition: var(--transition); height: 100%;
+}
+.testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 25px 60px rgba(0,0,0,.5), 0 0 40px var(--gold-dim); border-color: rgba(192,139,92,.3); }
+.testimonial-card.featured-testi {
+  border-color: rgba(192,139,92,.35);
+  background: rgba(44,29,20,.7);
+  box-shadow: 0 20px 60px var(--gold-dim);
+}
+.testi-stars i { color: var(--gold); font-size: .85rem; }
+.testi-text {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1rem; color: rgba(242,230,217,.8);
+  line-height: 1.75; margin-bottom: 1.5rem; position: relative;
+}
+.testi-text::before {
+  content: '"';
+  font-size: 4rem; color: var(--gold); opacity: .25;
+  position: absolute; top: -1rem; left: -.5rem;
+  font-family: var(--font-display); line-height: 1;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 1rem;
+  border-top: 1px solid rgba(192,139,92,.12); padding-top: 1rem;
+}
+.testi-author img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(192,139,92,.3); }
+.testi-author strong { display: block; font-size: .88rem; color: var(--cream); font-weight: 600; }
+.testi-author span { font-size: .72rem; color: var(--gold); letter-spacing: .06em; }
+.testi-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(44,29,20,.7);
+  border: 1px solid rgba(192,139,92,.2);
+  color: var(--cream); font-size: .9rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0 .4rem; cursor: pointer; transition: var(--transition);
+}
+.testi-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   APP SECTION
+══════════════════════════════════════════ */
+.app-section {
+  padding: 7rem 0;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.app-section::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 60%; height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(192,139,92,.1) 100%);
+  pointer-events: none;
+}
+.app-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.btn-app {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--black);
+  color: var(--cream) !important; padding: .85rem 1.6rem;
+  border-radius: var(--radius); font-size: .82rem; font-weight: 600;
+  transition: var(--transition); border: 1px solid rgba(192,139,92,.2);
+}
+.btn-app i { font-size: 1.2rem; color: var(--gold); }
+.btn-app:hover { background: var(--brown); transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,.3); border-color: rgba(192,139,92,.4); }
+.app-features {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.5rem;
+}
+.app-features span {
+  font-size: .78rem; color: rgba(15,11,8,.6);
+  display: flex; align-items: center; gap: .4rem; font-weight: 500;
+}
+.app-features span i { color: var(--gold); }
+.phone-mockup {
+  width: 220px; margin: 0 auto;
+  border-radius: 36px; overflow: hidden;
+  border: 3px solid rgba(192,139,92,.4);
+  box-shadow: 0 40px 100px rgba(0,0,0,.2), 0 0 60px rgba(192,139,92,.1);
+}
+.phone-mockup img { width: 100%; display: block; object-fit: cover; }
+
+/* ══════════════════════════════════════════
+   OFFER SECTION
+══════════════════════════════════════════ */
+.offer-section {
+  padding: 7rem 0;
+  position: relative; overflow: hidden;
+}
+.offer-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+}
+.offer-bg-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,11,8,.96) 0%, rgba(27,20,15,.88) 50%, rgba(44,29,20,.82) 100%);
+  z-index: 1;
+}
+.offer-section .container { position: relative; z-index: 2; }
+.offer-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 900;
+  color: var(--cream); line-height: 1.08;
+}
+.offer-heading span { color: var(--gold); }
+.offer-sub { font-size: .9rem; color: rgba(242,230,217,.6); margin-top: 1rem; }
+.offer-cup-wrap { position: relative; display: inline-block; }
+.offer-cup-img { width: 280px; border-radius: 50%; object-fit: cover; filter: brightness(.85); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.offer-badge-ring {
+  position: absolute; top: 0; right: -20px;
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 35px rgba(192,139,92,.5);
+  animation: badgeSpin 10s linear infinite;
+}
+@keyframes badgeSpin { to { transform: rotate(360deg); } }
+.offer-badge-inner {
+  display: flex; flex-direction: column; align-items: center;
+  animation: badgeSpinInner 10s linear infinite reverse;
+}
+.offer-badge-inner span:first-child {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--black); line-height: 1;
+}
+.offer-badge-inner span:last-child {
+  font-size: .6rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--black);
+}
+@keyframes badgeSpinInner { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════
+   BLOG SECTION
+══════════════════════════════════════════ */
+.blog-section {
+  padding: 7rem 0;
+  background: var(--dark);
+}
+.blog-card {
+  background: rgba(44,29,20,.7);
+  border: 1px solid rgba(192,139,92,.12);
+  border-radius: 18px; overflow: hidden;
+  transition: var(--transition); height: 100%;
+}
+.blog-card:hover { transform: translateY(-6px); box-shadow: 0 25px 70px rgba(0,0,0,.5), 0 0 40px var(--gold-dim); border-color: rgba(192,139,92,.3); }
+.blog-img{
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 18px 18px 0 0;
+    
+}
+
+.blog-img img{
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform .55s ease;
+
+    filter: brightness(.8) saturate(.85);
+}.blog-card:hover .blog-img img { transform: scale(1.07); }
+.blog-card > *:not(.blog-img) { padding: 0 1.6rem; }
+.blog-cat {
+  font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-top: 1.2rem; margin-bottom: .5rem; display: block;
+}
+.blog-card h5 {
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+  color: var(--cream); line-height: 1.3; margin-bottom: .5rem;
+}
+.blog-date { font-size: .72rem; color: rgba(242,230,217,.4); margin-bottom: 1rem; }
+.blog-link {
+  font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); display: inline-flex; align-items: center; gap: .4rem;
+  padding-bottom: 1.2rem;
+  transition: var(--transition);
+}
+.blog-link:hover { gap: .7rem; color: var(--gold-light); }
+
+/* ══════════════════════════════════════════
+   GALLERY SECTION
+══════════════════════════════════════════ */
+.gallery-section {
+  padding: 7rem 0;
+  background: var(--black);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 8px;
+}
+.gallery-item { position: relative; overflow: hidden; border-radius: 12px; }
+.gallery-item.gi-tall { grid-row: span 2; }
+.gallery-item.gi-wide { grid-column: span 2; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); filter: brightness(.75) saturate(.8); }
+.gallery-item:hover img { transform: scale(1.07); filter: brightness(.9) saturate(1); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(15,11,8,.6);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay i { color: var(--white); font-size: 1.8rem; }
+
+/* ══════════════════════════════════════════
+   RESERVATION SECTION
+══════════════════════════════════════════ */
+.reservation-section {
+  padding: 6rem 0;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+.reservation-card-wrap {
+  background: var(--black);
+  border-radius: 24px; padding: 3rem 2.5rem;
+  border: 1px solid rgba(192,139,92,.2);
+  box-shadow: 0 40px 100px rgba(0,0,0,.3);
+}
+.reservation-card-wrap .section-heading.dark { color: var(--cream); }
+.reservation-card-wrap p { font-size: .87rem; color: rgba(242,230,217,.55); margin-top: .6rem; }
+.form-luxury {
+  width: 100%; background: rgba(44,29,20,.8);
+  border: 1px solid rgba(192,139,92,.22);
+  color: var(--cream); font-family: var(--font-body); font-size: .85rem;
+  padding: .9rem 1.1rem; border-radius: var(--radius);
+  outline: none; transition: var(--transition); appearance: none;
+}
+.form-luxury:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
+.form-luxury option { background: var(--dark); color: var(--cream); }
+
+/* ══════════════════════════════════════════
+   FAQ SECTION
+══════════════════════════════════════════ */
+.faq-section {
+  padding: 7rem 0;
+  background: var(--dark);
+}
+.faq-accordion .accordion-item {
+  background: rgba(44,29,20,.65);
+  border: 1px solid rgba(192,139,92,.14) !important;
+  border-radius: 12px !important;
+  margin-bottom: .8rem; overflow: hidden;
+}
+.faq-accordion .accordion-button {
+  background: transparent !important;
+  color: var(--cream) !important;
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 500;
+  padding: 1.3rem 1.5rem; box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.faq-accordion .accordion-button:not(.collapsed) {
+  color: var(--gold) !important;
+  background: rgba(192,139,92,.08) !important;
+}
+.faq-accordion .accordion-button::after {
+  filter: invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(1.2);
+}
+.faq-accordion .accordion-body {
+  background: transparent;
+  color: rgba(242,230,217,.65);
+  font-size: .87rem; padding: 0 1.5rem 1.3rem; line-height: 1.8;
+}
+
+/* ══════════════════════════════════════════
+   NEWSLETTER SECTION
+══════════════════════════════════════════ */
+.newsletter-premium {
+  padding: 5rem 0;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+.newsletter-premium::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(192,139,92,.07) 0%, transparent 65%);
+}
+.newsletter-wrap {
+  text-align: center; max-width: 560px; margin: 0 auto; position: relative;
+}
+.newsletter-wrap h3 {
+  font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700; color: var(--cream); margin-bottom: .6rem;
+}
+.newsletter-wrap p { font-size: .88rem; color: rgba(242,230,217,.6); margin-bottom: 1.8rem; }
+.newsletter-form {
+  display: flex; border-radius: 50px; overflow: hidden;
+  border: 1px solid rgba(192,139,92,.3);
+  background: rgba(27,20,15,.8);
+}
+.newsletter-form input {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: .95rem 1.6rem; color: var(--cream);
+  font-family: var(--font-body); font-size: .87rem;
+}
+.newsletter-form input::placeholder { color: rgba(242,230,217,.35); }
+.newsletter-form button {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black); border: none; padding: .95rem 1.8rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  cursor: pointer; border-radius: 0 50px 50px 0;
+  display: inline-flex; align-items: center; gap: .5rem;
+  transition: var(--transition);
+}
+.newsletter-form button:hover { filter: brightness(1.1); }
+.newsletter-premium small { font-size: .72rem; color: rgba(242,230,217,.35); margin-top: .8rem; display: block; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.luxury-footer { background: var(--black); }
+.footer-top {
+  padding: 5rem 0 3rem;
+  border-top: 1px solid rgba(192,139,92,.15);
+}
+.footer-logo {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 700;
+  color: var(--cream); display: inline-flex; align-items: center; gap: .5rem;
+  margin-bottom: 1rem;
+}
+.footer-about {
+  font-size: .83rem; color: rgba(242,230,217,.5); line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.footer-socials { display: flex; gap: .6rem; }
+.footer-socials a {
+  width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid rgba(192,139,92,.2);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(242,230,217,.6); font-size: .95rem;
+  transition: var(--transition);
+}
+.footer-socials a:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); transform: translateY(-2px); }
+.footer-heading {
+  font-family: var(--font-body); font-size: .68rem; font-weight: 700;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.4rem;
+}
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: .55rem; }
+.footer-links a {
+  font-size: .83rem; color: rgba(242,230,217,.5);
+  display: flex; align-items: center; gap: .5rem;
+  transition: var(--transition);
+}
+.footer-links a::before {
+  content: '';
+  width: 12px; height: 1px; background: var(--gold);
+  opacity: .35; transition: var(--transition); display: block;
+}
+.footer-links a:hover { color: var(--gold); padding-left: 4px; }
+.footer-links a:hover::before { opacity: 1; }
+.footer-newsletter { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid rgba(192,139,92,.2); }
+.footer-newsletter input {
+  flex: 1; background: rgba(44,29,20,.6);
+  border: none; outline: none; padding: .75rem 1rem;
+  color: var(--cream); font-family: var(--font-body); font-size: .82rem;
+}
+.footer-newsletter input::placeholder { color: rgba(242,230,217,.3); }
+.footer-newsletter button {
+  background: var(--gold); color: var(--black);
+  border: none; padding: .75rem 1.2rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; transition: var(--transition);
+}
+.footer-newsletter button:hover { background: var(--gold-light); }
+.footer-newsletter-text { font-size: .82rem; color: rgba(242,230,217,.5); margin-bottom: .8rem; }
+.footer-contact p {
+  font-size: .83rem; color: rgba(242,230,217,.5);
+  display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem;
+}
+.footer-contact i { color: var(--gold); font-size: .9rem; }
+.footer-bottom {
+  border-top: 1px solid rgba(192,139,92,.1);
+  padding: 1.4rem 0;
+}
+.footer-bottom p { font-size: .78rem; color: rgba(242,230,217,.3); margin: 0; }
+.footer-bottom a { color: rgba(192,139,92,.5); transition: var(--transition); }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   FLOATING ELEMENTS
+══════════════════════════════════════════ */
+.floating-beans-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.bean-bg {
+  position: absolute;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(192,139,92,.06);
+  animation: bgBeanDrift 18s ease-in-out infinite;
+}
+.bean-bg:nth-child(1) { top: 15%; left: 5%; width: 6px; height: 6px; animation-delay: 0s; }
+.bean-bg:nth-child(2) { top: 55%; right: 8%; width: 10px; height: 10px; animation-delay: 4s; }
+.bean-bg:nth-child(3) { bottom: 25%; left: 12%; width: 5px; height: 5px; animation-delay: 8s; }
+.bean-bg:nth-child(4) { top: 35%; right: 15%; width: 7px; height: 7px; animation-delay: 12s; }
+@keyframes bgBeanDrift {
+  0%,100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: .3; }
+  33%      { transform: translateY(-30px) translateX(20px) rotate(120deg); opacity: .7; }
+  66%      { transform: translateY(20px) translateX(-15px) rotate(240deg); opacity: .4; }
+}
+
+/* WHATSAPP */
+@keyframes waPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
+
+/* STICKY MOBILE CTA */
+.sticky-mobile-cta {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 998;
+  background: rgba(15,11,8,.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(192,139,92,.2);
+  padding: .75rem 1rem; gap: .5rem;
+}
+@media (max-width: 767px) { .sticky-mobile-cta { display: flex; } }
+.mobile-cta-btn {
+  flex: 1; text-align: center;
+  padding: .7rem .5rem; border-radius: 10px;
+  font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  transition: var(--transition);
+}
+.mobile-cta-btn.order { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--black) !important; }
+.mobile-cta-btn.reserve { background: rgba(192,139,92,.12); border: 1px solid rgba(192,139,92,.3); color: var(--gold) !important; }
+.mobile-cta-btn:hover { transform: translateY(-2px); }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed; bottom: 22px; left: 22px; z-index: 999;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(44,29,20,.8);
+  border: 1px solid rgba(192,139,92,.25);
+  color: var(--cream); font-size: .9rem;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition);
+  backdrop-filter: blur(12px);
+}
+.back-to-top.visible { display: flex; }
+.back-to-top:hover { background: var(--gold); color: var(--black); border-color: var(--gold); transform: translateY(-3px); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 991px) {
+  .hero-text-col { padding-top: 6rem; }
+  .hero-image-col { display: none; }
+  .process-timeline::before { display: none; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery-item.gi-tall { grid-row: span 1; }
+  .gallery-item.gi-wide { grid-column: span 2; }
+  .subscription-card.featured-plan { transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  .hero-heading { font-size: 3rem; }
+  .newsletter-form { flex-direction: column; border-radius: 14px; }
+  .newsletter-form button { border-radius: 0 0 14px 14px; }
+  
+  .about-img-circle { width: 260px; height: 260px; }
+  .about-deco-ring { width: 300px; height: 300px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.gi-wide { grid-column: span 1; }
+  .reservation-card-wrap { padding: 2rem 1.2rem; }
+  .footer-bottom .col-md-6:last-child { margin-top: .5rem; }
+}
+@media (max-width: 480px) {
+  .hero-heading { font-size: 2.4rem; }
+  .hero-stats { flex-direction: column; gap: .8rem; }
+  .stat-divider { width: 60px; height: 1px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">BrewCraft</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- GRAIN OVERLAY -->
+<div class="grain-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top luxury-navbar" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand luxury-logo" href="index.html">
+      <span class="logo-icon">☕</span> BrewCraft
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="hamburger-icon"><span></span><span></span><span></span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservation.html">Reservation</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-luxury-outline" href="menu.html">Order Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg-overlay"></div>
+  <div class="ambient-particles" id="particles"></div>
+  <div class="container h-100">
+    <div class="row h-100 align-items-center">
+      <div class="col-lg-6 col-md-7 hero-text-col">
+        <p class="hero-eyebrow">Premium Coffee Experience</p>
+        <h1 class="hero-heading">
+          Good Coffee<br />
+          <span class="hero-accent">Better Days</span>
+        </h1>
+        <p class="hero-sub">Crafted with passion, brewed for you.<br />Start your day the right way.</p>
+        <a href="menu.html" class="btn btn-luxury mt-4">
+          Explore Menu <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+        <div class="hero-stats mt-5 d-none d-md-flex">
+          <div class="stat-item">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Years Brewing</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">50K+</span>
+            <span class="stat-label">Happy Customers</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">Menu Items</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-5 hero-image-col">
+        <div class="coffee-cup-wrap">
+          <div class="cup-glow"></div>
+          <div class="steam-container">
+            <div class="steam steam1"></div>
+            <div class="steam steam2"></div>
+            <div class="steam steam3"></div>
+            <div class="steam steam4"></div>
+          </div>
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Premium Coffee Cup" class="hero-coffee-img" />
+          <div class="floating-beans">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=80&q=80" alt="beans" class="bean-float b1" />
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=60&q=80" alt="beans" class="bean-float b2" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CINEMATIC VIDEO SECTION -->
+<section class="cinematic-video-section">
+  <div class="video-overlay"></div>
+  <div class="video-background">
+    <video autoplay muted loop playsinline id="heroVideo">
+      <source src="1.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-content container">
+    <div class="video-text-wrap reveal">
+      <span class="video-eyebrow">Art in Every Cup</span>
+      <h2 class="video-heading">Crafted to Perfection</h2>
+      <div class="video-divider"></div>
+      <p class="video-sub">From bean to brew — a cinematic journey of aroma, passion, and mastery.</p>
+     
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 col-md-6 reveal-left">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-heading dark">
+          Made with Heart,<br />Served with Love
+        </h2>
+        <p class="section-body dark">
+          At BrewCraft, we believe great coffee brings people together. We source the finest single-origin beans from around the world and brew each cup with meticulous care, love, and decades of expertise.
+        </p>
+        <ul class="about-features">
+          <li><i class="bi bi-check-circle-fill"></i> Single-origin premium beans</li>
+          <li><i class="bi bi-check-circle-fill"></i> Master roasters since 2012</li>
+          <li><i class="bi bi-check-circle-fill"></i> Ethically sourced &amp; sustainable</li>
+        </ul>
+        <a href="about.html" class="btn btn-luxury-dark mt-4">
+          Discover More <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="col-lg-6 col-md-6 d-flex justify-content-center reveal-right">
+        <div class="about-image-wrap">
+          <div class="about-img-circle">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee pouring" />
+          </div>
+          <div class="about-float-badge">
+            <span class="badge-num">12+</span>
+            <span class="badge-txt">Years of Excellence</span>
+          </div>
+          <div class="about-deco-ring"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMATED COUNTER SECTION -->
+<section class="counter-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-lg-3 col-md-6 counter-item" data-count="50">
+        <div class="counter-card reveal">
+          <i class="bi bi-emoji-smile"></i>
+          <div><span class="counter-number" id="counter1">0</span><span class="counter-suffix">K+</span></div>
+          <p>Happy Customers</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 counter-item" data-count="1">
+        <div class="counter-card reveal" style="transition-delay:.1s;">
+          <i class="bi bi-cup-hot-fill"></i>
+          <div><span class="counter-number" id="counter2">0</span><span class="counter-suffix">M+</span></div>
+          <p>Cups Brewed</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 counter-item" data-count="15">
+        <div class="counter-card reveal" style="transition-delay:.2s;">
+          <i class="bi bi-trophy-fill"></i>
+          <div><span class="counter-number" id="counter3">0</span></div>
+          <p>International Awards</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 counter-item" data-count="25">
+        <div class="counter-card reveal" style="transition-delay:.3s;">
+          <i class="bi bi-geo-alt-fill"></i>
+          <div><span class="counter-number" id="counter4">0</span></div>
+          <p>Global Branches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS SECTION -->
+<section class="specials-section" id="menu">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-6 reveal-left">
+        <p class="section-eyebrow gold">Our Specials</p>
+        <h2 class="section-heading light">Sips Worth<br />Savoring</h2>
+      </div>
+      <div class="col-lg-6 text-lg-end reveal-right">
+        <a href="menu.html" class="btn btn-luxury-outline">View Full Menu</a>
+      </div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.05s;">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Cappuccino" />
+            <div class="menu-card-overlay">
+              <a href="menu.html" class="btn btn-luxury btn-sm">Order Now</a>
+            </div>
+            <div class="menu-badge">Best Seller</div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h5>Cappuccino</h5>
+              <span class="menu-price">$3.50</span>
+            </div>
+            <p>Smooth, rich &amp; perfectly balanced espresso with steamed milk foam.</p>
+            <div class="menu-tags">
+              <span>Espresso</span><span>Milk</span><span>Foam</span>
+            </div>
+            <div class="menu-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.15s;">
+        <div class="menu-card featured">
+          <div class="menu-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=500&q=80" alt="Caramel Latte" />
+            <div class="menu-card-overlay">
+              <a href="menu.html" class="btn btn-luxury btn-sm">Order Now</a>
+            </div>
+            <div class="menu-badge gold-badge">Chef's Pick</div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h5>Caramel Latte</h5>
+              <span class="menu-price">$4.20</span>
+            </div>
+            <p>Sweet, creamy &amp; irresistible caramel drizzle with velvety espresso.</p>
+            <div class="menu-tags">
+              <span>Caramel</span><span>Latte</span><span>Sweet</span>
+            </div>
+            <div class="menu-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.25s;">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=80" alt="Iced Americano" />
+            <div class="menu-card-overlay">
+              <a href="menu.html" class="btn btn-luxury btn-sm">Order Now</a>
+            </div>
+            <div class="menu-badge">Refreshing</div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h5>Iced Americano</h5>
+              <span class="menu-price">$3.20</span>
+            </div>
+            <p>Bold, refreshing &amp; sharp — the classic iced coffee, done right.</p>
+            <div class="menu-tags">
+              <span>Iced</span><span>Espresso</span><span>Water</span>
+            </div>
+            <div class="menu-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="process-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">The Journey</p>
+      <h2 class="section-heading light">From Bean to Cup</h2>
+    </div>
+    <div class="process-timeline">
+      <div class="row g-0 process-row justify-content-center">
+        <div class="col-lg-2 col-md-4 process-step reveal" style="transition-delay:.05s;">
+          <div class="process-card">
+            <div class="process-icon">🫘</div>
+            <h5>Bean Selection</h5>
+            <p>Sourced from high-altitude farms with exceptional character.</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 process-step reveal" style="transition-delay:.12s;">
+          <div class="process-card">
+            <div class="process-icon">🔥</div>
+            <h5>Roasting</h5>
+            <p>Small-batch roasted to unlock deep, complex flavors.</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 process-step reveal" style="transition-delay:.2s;">
+          <div class="process-card">
+            <div class="process-icon">⚙️</div>
+            <h5>Grinding</h5>
+            <p>Precision grind for perfect extraction and aroma.</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 process-step reveal" style="transition-delay:.28s;">
+          <div class="process-card">
+            <div class="process-icon">💧</div>
+            <h5>Brewing</h5>
+            <p>Master baristas craft each cup with meticulous care.</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 process-step reveal" style="transition-delay:.36s;">
+          <div class="process-card">
+            <div class="process-icon">❤️</div>
+            <h5>Serving</h5>
+            <p>Presented with elegance and passion in every sip.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">Why Choose Us</p>
+      <h2 class="section-heading light">The BrewCraft Experience</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.05s;">
+        <div class="feature-card">
+          <div class="feature-icon">🫘</div>
+          <h5>Premium Beans</h5>
+          <p>Sourced from the best farms across Ethiopia, Colombia &amp; Brazil.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.14s;">
+        <div class="feature-card">
+          <div class="feature-icon">☕</div>
+          <h5>Expertly Brewed</h5>
+          <p>Perfectly crafted by our certified barista champions.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.23s;">
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h5>Sustainable</h5>
+          <p>Eco-friendly choices and packaging that respect our planet.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" style="transition-delay:.32s;">
+        <div class="feature-card">
+          <div class="feature-icon">❤️</div>
+          <h5>Made with Love</h5>
+          <p>Every cup is brewed with passion and dedication to quality.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIPTION SECTION -->
+<section class="subscription-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">Membership</p>
+      <h2 class="section-heading light">Subscribe &amp; Save</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.05s;">
+        <div class="subscription-card">
+          <div class="plan-badge">Silver</div>
+          <h4>Silver Plan</h4>
+          <div class="plan-price">$19<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="bi bi-check-circle"></i> 2 Bags of Premium Beans</li>
+            <li><i class="bi bi-check-circle"></i> Free Shipping</li>
+            <li><i class="bi bi-check-circle"></i> 10% Off Merchandise</li>
+            <li><i class="bi bi-x-circle"></i> Exclusive Events</li>
+          </ul>
+          <a href="#" class="btn btn-outline-gold">Choose Plan</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.14s;">
+        <div class="subscription-card featured-plan">
+          <div class="plan-badge gold">Most Popular</div>
+          <h4>Gold Plan</h4>
+          <div class="plan-price">$39<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="bi bi-check-circle"></i> 4 Bags of Premium Beans</li>
+            <li><i class="bi bi-check-circle"></i> Free Express Shipping</li>
+            <li><i class="bi bi-check-circle"></i> 20% Off Merchandise</li>
+            <li><i class="bi bi-check-circle"></i> Invite to Tastings</li>
+          </ul>
+          <a href="#" class="btn btn-luxury">Choose Plan</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.23s;">
+        <div class="subscription-card">
+          <div class="plan-badge">Premium</div>
+          <h4>Premium Plan</h4>
+          <div class="plan-price">$69<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="bi bi-check-circle"></i> 6 Bags + Limited Editions</li>
+            <li><i class="bi bi-check-circle"></i> Priority Shipping</li>
+            <li><i class="bi bi-check-circle"></i> 30% Off + Free Gifts</li>
+            <li><i class="bi bi-check-circle"></i> VIP Roastery Access</li>
+          </ul>
+          <a href="#" class="btn btn-outline-gold">Choose Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">What They Say</p>
+      <h2 class="section-heading light">Loved by Coffee Lovers</h2>
+    </div>
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.05s;">
+              <div class="testimonial-card">
+                <div class="testi-stars mb-3">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testi-text">"The best cappuccino I've ever had. The aroma alone is worth the visit. BrewCraft has ruined all other coffee for me."</p>
+                <div class="testi-author">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="Sarah" />
+                  <div>
+                    <strong>Sarah Mitchell</strong>
+                    <span>Coffee Enthusiast</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.14s;">
+              <div class="testimonial-card featured-testi">
+                <div class="testi-stars mb-3">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testi-text">"BrewCraft's caramel latte is my morning ritual. The ambiance, the service, and most importantly the coffee — all absolutely perfect."</p>
+                <div class="testi-author">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James" />
+                  <div>
+                    <strong>James Rodriguez</strong>
+                    <span>Regular Customer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 d-none d-lg-block reveal" style="transition-delay:.23s;">
+              <div class="testimonial-card">
+                <div class="testi-stars mb-3">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testi-text">"I've been to coffee shops across three continents and BrewCraft stands out. The quality of their beans and brew is unmatched."</p>
+                <div class="testi-author">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" alt="Emma" />
+                  <div>
+                    <strong>Emma Thompson</strong>
+                    <span>Travel Blogger</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-controls text-center mt-4">
+        <button class="testi-btn" data-bs-target="#testimonialCarousel" data-bs-slide="prev"><i class="bi bi-arrow-left"></i></button>
+        <button class="testi-btn" data-bs-target="#testimonialCarousel" data-bs-slide="next"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SECTION -->
+<section class="app-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 order-lg-1 order-2 reveal-left">
+        <p class="section-eyebrow gold">BrewCraft App</p>
+        <h2 class="section-heading dark">Coffee at Your Fingertips</h2>
+        <p class="section-body dark">Order ahead, earn rewards, and explore our full menu. Download the BrewCraft app and elevate your coffee ritual.</p>
+        <div class="app-buttons mt-4">
+          <a href="#" class="btn-app"><i class="bi bi-apple"></i> App Store</a>
+          <a href="#" class="btn-app"><i class="bi bi-google-play"></i> Google Play</a>
+        </div>
+        <div class="app-features mt-4">
+          <span><i class="bi bi-check-lg"></i> Fast Ordering</span>
+          <span><i class="bi bi-check-lg"></i> Reward Points</span>
+          <span><i class="bi bi-check-lg"></i> Exclusive Offers</span>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center order-lg-2 order-1 reveal-right">
+        <div class="phone-mockup">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&q=80" alt="App Preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER SECTION -->
+<section class="offer-section" id="offer">
+  <div class="offer-bg-overlay"></div>
+  <div class="offer-bg" style="background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400&q=80')"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-6 col-md-7 reveal-left">
+        <p class="section-eyebrow gold">Special Offer</p>
+        <h2 class="offer-heading">20% Off<br /><span>Your First Order</span></h2>
+        <p class="offer-sub">Because great days start with great coffee.</p>
+        <a href="menu.html" class="btn btn-luxury mt-4">
+          Shop Now <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="col-lg-6 col-md-5 text-center mt-4 mt-md-0 reveal-right">
+        <div class="offer-cup-wrap">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80" alt="BrewCraft Cup" class="offer-cup-img" />
+          <div class="offer-badge-ring">
+            <div class="offer-badge-inner">
+              <span>20%</span>
+              <span>OFF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="blog-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">Stories Tips</p>
+      <h2 class="section-heading light">BrewCraft Journal</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.05s;">
+        <div class="blog-card">
+<div class="blog-img">
+    <img 
+      src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" 
+      alt="Coffee"
+    >
+</div>
+          <div class="blog-cat">Brewing Guide</div>
+          <h5>Perfect Pour-Over Techniques</h5>
+          <div class="blog-date">March 12, 2025</div>
+          <a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.14s;">
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="blog" /></div>
+          <div class="blog-cat">Origins</div>
+          <h5>Ethiopian Coffee Heritage</h5>
+          <div class="blog-date">February 28, 2025</div>
+          <a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.23s;">
+        <div class="blog-card">
+          <div class="blog-img"><img 
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" 
+              alt="blog"
+            /></div>
+          <div class="blog-cat">Latte Art</div>
+          <h5>Mastering Rosetta Patterns</h5>
+          <div class="blog-date">January 15, 2025</div>
+          <a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">Coffee Gallery</p>
+      <h2 class="section-heading light">A Visual Brew</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi-tall">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Coffee art" />
+        <div class="gallery-overlay"><i class="bi bi-instagram"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400&q=80" alt="Coffee shop" />
+        <div class="gallery-overlay"><i class="bi bi-instagram"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=400&q=80" alt="Latte art" />
+        <div class="gallery-overlay"><i class="bi bi-instagram"></i></div>
+      </div>
+      <div class="gallery-item gi-wide">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Coffee beans" />
+        <div class="gallery-overlay"><i class="bi bi-instagram"></i></div>
+      </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+      <a href="#" class="btn btn-luxury-outline">
+        <i class="bi bi-instagram me-2"></i>Follow @brewcraft
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION SECTION -->
+<section class="reservation-section">
+  <div class="container">
+    <div class="reservation-card-wrap reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <p class="section-eyebrow gold">Reserve Experience</p>
+          <h2 class="section-heading dark">Secure Your Table</h2>
+          <p>Experience BrewCraft's ambiance. Reserve a seat for you and your guests.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="reservation-form">
+            <div class="row g-3">
+              <div class="col-md-4"><input type="date" class="form-luxury" placeholder="Date" /></div>
+              <div class="col-md-4">
+                <select class="form-luxury">
+                  <option>2 Guests</option><option>4 Guests</option><option>6 Guests</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <select class="form-luxury">
+                  <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option>
+                </select>
+              </div>
+              <div class="col-12"><button class="btn btn-luxury w-100">Reserve Now</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow gold">Common Questions</p>
+      <h2 class="section-heading light">You Asked, We Answered</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion faq-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">Do you offer takeaway?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Absolutely! All our beverages are available for takeaway with eco-friendly packaging.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Are your beans organic?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, 100% organic, ethically sourced from Rainforest Alliance certified farms.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Do you offer reservations?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, you can reserve a table through our website or app for groups up to 10.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">Do you provide delivery?</button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">We deliver via UberEats, DoorDash, and our own BrewCraft app within a 5-mile radius.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-premium">
+  <div class="container">
+    <div class="newsletter-wrap reveal">
+      <h3>Join the Coffee Circle</h3>
+      <p>Subscribe for exclusive offers, brewing tips, and first access to new arrivals.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address" />
+        <button type="button">Subscribe <i class="bi bi-send ms-1"></i></button>
+      </div>
+      <small>Get 10% off your first subscription order.</small>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="luxury-footer" id="contact">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo" href="index.html">☕ BrewCraft</a>
+          <p class="footer-about">Crafting exceptional coffee experiences since 2012. Every cup tells a story of passion, quality, and care.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="footer-heading">Our Menu</h6>
+          <ul class="footer-links">
+            <li><a href="#">Hot Coffee</a></li>
+            <li><a href="#">Cold Brew</a></li>
+            <li><a href="#">Specialty</a></li>
+            <li><a href="#">Desserts</a></li>
+            <li><a href="#">Combos</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6 class="footer-heading">Stay Updated</h6>
+          <p class="footer-newsletter-text">Get exclusive offers and brewing tips in your inbox.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address" />
+            <button type="button">Subscribe</button>
+          </div>
+          <div class="footer-contact mt-4">
+            <p><i class="bi bi-geo-alt-fill"></i> 42 Roastery Lane, Coffee District</p>
+            <p><i class="bi bi-telephone-fill"></i> +1 (555) 234-5678</p>
+            <p><i class="bi bi-envelope-fill"></i> hello@brewcraft.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p>© 2024 BrewCraft. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p>
+            <a href="#">Privacy Policy</a> ·
+            <a href="#">Terms of Service</a> ·
+            <a href="#">Sitemap</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<div class="floating-beans-bg">
+  <i class="bean-bg"></i><i class="bean-bg"></i><i class="bean-bg"></i><i class="bean-bg"></i>
+</div>
+
+<div class="sticky-mobile-cta">
+  <a href="menu.html" class="mobile-cta-btn order">Order Now</a>
+  <a href="reservation.html" class="mobile-cta-btn reserve">Reserve Table</a>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   BREWCRAFT — CINEMATIC LUXURY JAVASCRIPT
+═══════════════════════════════════════════════════════════════ */
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    if (loader) loader.classList.add('hidden');
+  }, 2200);
+});
+
+/* ── NAVBAR SCROLL EFFECT ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+
+  // Back to top
+  const btt = document.getElementById('backToTop');
+  if (btt) {
+    if (window.scrollY > 400) btt.classList.add('visible');
+    else btt.classList.remove('visible');
+  }
+}, { passive: true });
+
+/* ── SMOOTH SCROLLING for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile menu
+      const bsCollapse = document.getElementById('navMenu');
+      if (bsCollapse && bsCollapse.classList.contains('show')) {
+        const toggler = document.querySelector('.navbar-toggler');
+        if (toggler) toggler.click();
+      }
+    }
+  });
+});
+
+/* ── INTERSECTION OBSERVER — REVEAL ON SCROLL ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* ── ANIMATED COUNTERS ── */
+function animateCounter(el, target, suffix, duration = 2000) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start);
+    }
+  }, 16);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counters = [
+        { id: 'counter1', val: 50 },
+        { id: 'counter2', val: 1 },
+        { id: 'counter3', val: 15 },
+        { id: 'counter4', val: 25 }
+      ];
+      counters.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (el && el.textContent === '0') animateCounter(el, c.val, '', 1800);
+      });
+      counterObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+
+const counterSection = document.querySelector('.counter-section');
+if (counterSection) counterObserver.observe(counterSection);
+
+/* ── VIDEO PLAY/PAUSE TOGGLE ── */
+const videoEl = document.getElementById('heroVideo');
+const playBtn = document.getElementById('playPauseBtn');
+if (playBtn && videoEl) {
+  playBtn.addEventListener('click', () => {
+    if (videoEl.paused) {
+      videoEl.play();
+      playBtn.innerHTML = '<i class="bi bi-pause-circle-fill"></i> Pause';
+    } else {
+      videoEl.pause();
+      playBtn.innerHTML = '<i class="bi bi-play-circle-fill"></i> Watch Story';
+    }
+  });
+}
+
+/* ── GALLERY LIGHTBOX HINT ── */
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.style.cursor = 'pointer';
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    if (!img) return;
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100000;display:flex;align-items:center;justify-content:center;cursor:zoom-out;';
+    const i = document.createElement('img');
+    i.src = img.src.replace('w=400', 'w=1200');
+    i.style.cssText = 'max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 40px 100px rgba(0,0,0,.8);';
+    overlay.appendChild(i);
+    overlay.addEventListener('click', () => overlay.remove());
+    document.body.appendChild(overlay);
+  });
+});
+
+/* ── MENU CARD HOVER GLOW ── */
+document.querySelectorAll('.menu-card, .feature-card, .process-card, .subscription-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+/* ── NEWSLETTER FORM ── */
+document.querySelectorAll('.newsletter-form button, .footer-newsletter button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const input = this.closest('.newsletter-form, .footer-newsletter').querySelector('input');
+    if (!input) return;
+    const email = input.value.trim();
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      showToast('Please enter a valid email address.', 'warning');
+      return;
+    }
+    showToast('Welcome to the Coffee Circle! ☕', 'success');
+    input.value = '';
+  });
+});
+
+/* ── RESERVATION FORM ── */
+const reserveBtn = document.querySelector('.reservation-form .btn-luxury');
+if (reserveBtn) {
+  reserveBtn.addEventListener('click', () => {
+    const dateInput = document.querySelector('.reservation-form input[type="date"]');
+    if (dateInput && !dateInput.value) {
+      showToast('Please select a date for your reservation.', 'warning');
+      return;
+    }
+    showToast('Table reserved! We\'ll confirm via email shortly.', 'success');
+  });
+}
+
+/* ── TOAST NOTIFICATION ── */
+function showToast(message, type = 'success') {
+  const existing = document.querySelector('.bc-toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'bc-toast';
+  const icon = type === 'success' ? 'check-circle-fill' : 'exclamation-circle-fill';
+  const iconColor = type === 'success' ? '#c08b5c' : '#f0a500';
+  toast.innerHTML = `<i class="bi bi-${icon}" style="color:${iconColor};font-size:1.1rem;"></i> ${message}`;
+  toast.style.cssText = `
+    position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+    background:rgba(27,20,15,.97);border:1px solid rgba(192,139,92,.3);
+    backdrop-filter:blur(20px);border-radius:50px;padding:.9rem 1.8rem;
+    color:#f2e6d9;font-size:.83rem;font-family:'Poppins',sans-serif;
+    z-index:99999;display:flex;align-items:center;gap:.7rem;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:toastIn .35s cubic-bezier(.34,1.56,.64,1) both;
+  `;
+  const style = document.createElement('style');
+  style.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+  document.head.appendChild(style);
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.transition = 'opacity .4s ease';
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 400);
+  }, 3800);
+}
+
+/* ── PARALLAX HERO ── */
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero-section');
+  if (!hero) return;
+  const scrolled = window.scrollY;
+  if (scrolled < window.innerHeight) {
+    const coffeeImg = hero.querySelector('.hero-coffee-img');
+    if (coffeeImg) coffeeImg.style.transform = `translateY(${scrolled * 0.12}px)`;
+    const heroText = hero.querySelector('.hero-text-col');
+    if (heroText) heroText.style.transform = `translateY(${scrolled * 0.06}px)`;
+  }
+}, { passive: true });
+
+/* ── MOBILE NAV CLOSE ON LINK CLICK ── */
+document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const menu = document.getElementById('navMenu');
+    if (menu && menu.classList.contains('show')) {
+      const toggler = document.querySelector('.navbar-toggler');
+      if (toggler) toggler.click();
+    }
+  });
+});
+
+/* ── SUBSCRIPTION CARDS hover tilt ── */
+document.querySelectorAll('.subscription-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+    card.style.transform = `perspective(800px) rotateY(${dx * 4}deg) rotateX(${-dy * 4}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s ease';
+    setTimeout(() => card.style.transition = '', 500);
+  });
+});
+</script>
+
+</body>
+</html>

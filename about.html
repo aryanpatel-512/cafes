@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — BrewCraft</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES — LUXURY PALETTE
+   ============================================================ */
+:root {
+  --void:     #0f0b08;
+  --abyss:    #1b140f;
+  --roast:    #2c1d14;
+  --gold:     #c08b5c;
+  --gold-lt:  #d9a978;
+  --gold-glow:rgba(192,139,92,0.18);
+  --cream:    #f2e6d9;
+  --white:    #ffffff;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Poppins', sans-serif;
+  --ease-luxury:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-cinematic:cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   GLOBAL RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--void);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* selection */
+::selection { background: var(--gold); color: var(--void); }
+
+/* ============================================================
+   GRAIN OVERLAY
+   ============================================================ */
+.grain-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* ============================================================
+   FLOATING DECORATIVE BEANS
+   ============================================================ */
+.floating-beans-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.float-bean {
+  position: absolute; font-size: 1.4rem; opacity: 0.06; animation: floatBean 20s ease-in-out infinite;
+}
+.bean-1 { top: 15%; left: 5%;  animation-delay: 0s;   animation-duration: 22s; }
+.bean-2 { top: 60%; left: 92%; animation-delay: -8s;  animation-duration: 18s; font-size: 0.9rem; }
+.bean-3 { top: 80%; left: 8%;  animation-delay: -14s; animation-duration: 25s; }
+@keyframes floatBean {
+  0%,100% { transform: translateY(0)   rotate(0deg);   opacity: 0.06; }
+  33%      { transform: translateY(-30px) rotate(15deg); opacity: 0.1;  }
+  66%      { transform: translateY(20px)  rotate(-10deg);opacity: 0.04; }
+}
+.glow-circle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+  filter: blur(60px); animation: glowPulse 8s ease-in-out infinite;
+}
+.glow-about-1 { width: 500px; height: 500px; top: -100px; left: -150px; animation-delay: 0s; }
+.glow-about-2 { width: 400px; height: 400px; bottom: 200px; right: -100px; animation-delay: -4s; }
+@keyframes glowPulse {
+  0%,100% { opacity: 0.4; transform: scale(1);    }
+  50%      { opacity: 0.7; transform: scale(1.1);  }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.section-eyebrow.gold { color: var(--gold); }
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+.section-heading.dark  { color: var(--void); }
+.section-heading.light { color: var(--white); }
+.section-body { font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.85; color: var(--roast); }
+.section-body.dark { color: #4a3728; }
+
+/* ============================================================
+   LUXURY NAVBAR
+   ============================================================ */
+.luxury-navbar {
+  padding: 1.1rem 0;
+  background: transparent;
+  transition: background 0.5s var(--ease-luxury), padding 0.4s var(--ease-luxury), box-shadow 0.4s;
+  z-index: 1000;
+  border-bottom: 1px solid transparent;
+}
+.luxury-navbar.scrolled {
+  background: rgba(15,11,8,0.96);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(192,139,92,0.2), 0 8px 40px rgba(0,0,0,0.6);
+  padding: 0.7rem 0;
+  border-bottom-color: rgba(192,139,92,0.12);
+}
+.luxury-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream) !important;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.4rem;
+  letter-spacing: 0.02em;
+}
+.logo-icon { color: var(--gold); }
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242,230,217,0.75) !important;
+  padding: 0.4rem 0.7rem !important;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; bottom: 0; left: 50%; right: 50%;
+  height: 1px; background: var(--gold);
+  transition: left 0.3s var(--ease-luxury), right 0.3s var(--ease-luxury);
+}
+.nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+.nav-link:hover::after, .nav-link.active::after { left: 0.7rem; right: 0.7rem; }
+.btn-luxury-outline {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold) !important;
+  border: 1px solid var(--gold);
+  padding: 0.55rem 1.3rem !important;
+  border-radius: 0;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  display: inline-block;
+}
+.btn-luxury-outline:hover {
+  background: var(--gold); color: var(--void) !important;
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+.btn-luxury {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  background: var(--gold); color: var(--void);
+  border: 1px solid var(--gold);
+  padding: 0.8rem 2rem; border-radius: 0;
+  text-decoration: none; display: inline-block;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.btn-luxury:hover {
+  background: transparent; color: var(--gold);
+  box-shadow: 0 0 25px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+/* Hamburger */
+.navbar-toggler { border: none; background: none; padding: 0; }
+.navbar-toggler:focus { box-shadow: none; }
+.hamburger-icon { display: flex; flex-direction: column; gap: 5px; width: 26px; }
+.hamburger-icon span { display: block; height: 1.5px; background: var(--cream); transition: 0.3s; }
+
+/* ============================================================
+   PAGE HERO
+   ============================================================ */
+.page-hero {
+  position: relative; height: 70vh; min-height: 480px;
+  display: flex; align-items: center; justify-content: center;
+  background-size: cover; background-position: center;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,11,8,0.85) 0%, rgba(27,20,15,0.7) 50%, rgba(15,11,8,0.9) 100%);
+}
+.page-hero-overlay { position: absolute; inset: 0; }
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1; margin-bottom: 1rem;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.page-hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-style: italic; color: var(--gold-lt);
+  opacity: 0.9;
+}
+/* Hero parallax shift */
+.page-hero-parallax { transform: scale(1.08); transition: transform 0.1s linear; }
+
+/* ============================================================
+   SHARED SECTION SPACING
+   ============================================================ */
+section { padding: 5rem 0; position: relative; }
+.dark-bg { background: var(--abyss); }
+
+/* ============================================================
+   BRAND STORY SECTION
+   ============================================================ */
+.brand-story-section { background: var(--cream); }
+.brand-story-image-wrap {
+  position: relative; display: inline-block; width: 100%;
+}
+.brand-story-img {
+  width: 100%; height: 480px; object-fit: cover;
+  display: block;
+  box-shadow: 20px 20px 0 var(--gold), 0 30px 80px rgba(0,0,0,0.3);
+  transition: transform 0.6s var(--ease-luxury), box-shadow 0.6s;
+}
+.brand-story-img:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 24px 24px 0 var(--gold), 0 40px 100px rgba(0,0,0,0.35);
+}
+.brand-story-overlay-img {
+  position: absolute; bottom: -30px; right: -30px; width: 180px;
+  border: 5px solid var(--cream);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-luxury);
+}
+.brand-story-overlay-img:hover { transform: scale(1.05); }
+.brand-story-overlay-img img { width: 100%; display: block; }
+.brand-numbers { margin-top: 2rem; }
+.brand-num {
+  text-align: center; padding: 1.5rem 0.5rem;
+  border-top: 2px solid var(--gold);
+}
+.brand-num .num {
+  display: block;
+  font-family: var(--font-display); font-size: 2.4rem;
+  font-weight: 900; color: var(--gold); line-height: 1;
+}
+.brand-num .label {
+  font-family: var(--font-sans); font-size: 0.72rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: #8a6a55;
+  margin-top: 0.35rem; display: block;
+}
+
+/* ============================================================
+   FOUNDER SECTION
+   ============================================================ */
+.founder-section { background: var(--cream); padding: 3rem 0 6rem; }
+.founder-card {
+  background: var(--white);
+  box-shadow: 0 40px 120px rgba(44,29,20,0.15);
+  overflow: hidden;
+  position: relative;
+}
+.founder-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+}
+.founder-image-side { padding: 0; position: relative; }
+.founder-image-side img {
+  width: 100%; height: 100%; min-height: 420px;
+  object-fit: cover; display: block;
+  filter: sepia(15%) contrast(1.05);
+}
+.founder-signature {
+  position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+  background: rgba(15,11,8,0.85);
+  backdrop-filter: blur(12px);
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--gold);
+}
+.founder-signature span { display: block; }
+.founder-signature > span:first-child {
+  font-family: var(--font-display); font-size: 1.2rem;
+  font-style: italic; color: var(--cream);
+}
+.founder-title {
+  font-family: var(--font-sans); font-size: 0.7rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  margin-top: 0.3rem;
+}
+.founder-text-side { padding: 3rem 3rem; }
+.founder-quote {
+  font-family: var(--font-serif); font-size: 1.2rem;
+  font-style: italic; line-height: 1.8; color: #3a2418;
+  border-left: 2px solid var(--gold); padding-left: 1.5rem;
+  margin: 1.5rem 0;
+}
+.founder-deco { font-size: 2rem; color: var(--gold); opacity: 0.5; margin: 1rem 0; }
+.founder-sub { font-size: 0.9rem; color: #6a4f3d; line-height: 1.8; }
+
+/* ============================================================
+   AWARDS SECTION
+   ============================================================ */
+.awards-section { background: var(--void); }
+.award-card {
+  background: rgba(192,139,92,0.05);
+  border: 1px solid rgba(192,139,92,0.2);
+  padding: 2.5rem 1.5rem; text-align: center;
+  transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s, border-color 0.4s, background 0.4s;
+  position: relative; overflow: hidden;
+}
+.award-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(192,139,92,0.12) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.award-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(192,139,92,0.2);
+  border-color: var(--gold);
+  background: rgba(192,139,92,0.08);
+}
+.award-card:hover::before { opacity: 1; }
+.award-card i {
+  font-size: 2rem; color: var(--gold); display: block; margin-bottom: 1rem;
+  transition: transform 0.4s var(--ease-luxury);
+}
+.award-card:hover i { transform: scale(1.15) rotate(-5deg); }
+.award-card h6 {
+  font-family: var(--font-display); font-size: 1rem;
+  color: var(--cream); font-weight: 600; margin-bottom: 0.4rem;
+}
+.award-card p { font-size: 0.8rem; color: rgba(242,230,217,0.55); margin: 0; }
+.award-year {
+  display: inline-block; margin-top: 1rem;
+  font-family: var(--font-sans); font-size: 0.65rem;
+  letter-spacing: 0.2em; padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(192,139,92,0.4); color: var(--gold);
+}
+
+/* ============================================================
+   TIMELINE SECTION
+   ============================================================ */
+.timeline-section{
+    background: var(--abyss);
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline{
+    position: relative;
+    max-width: 1200px;
+    margin: auto;
+    padding: 4rem 0;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    height:100%;
+    background:linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    transform:translateX(-50%);
+}
+
+.timeline-item{
+    position:relative;
+    width:50%;
+    padding:0 50px;
+    margin-bottom:4rem;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+    text-align:right;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-dot{
+    position:absolute;
+    top:20px;
+    width:56px;
+    height:56px;
+
+    background:var(--gold);
+    color:var(--void);
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-weight:700;
+
+    z-index:5;
+
+    box-shadow:0 0 30px rgba(192,139,92,.5);
+
+    transition:.4s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-dot{
+    right:-28px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot{
+    left:-28px;
+}
+
+.timeline-item:hover .timeline-dot{
+    transform:scale(1.1);
+    box-shadow:0 0 50px rgba(192,139,92,.7);
+}
+
+.timeline-content{
+    background:rgba(192,139,92,.05);
+
+    border:1px solid rgba(192,139,92,.15);
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    backdrop-filter:blur(10px);
+
+    transition:.5s ease;
+}
+
+.timeline-content:hover{
+    transform:translateY(-10px);
+
+    border-color:rgba(192,139,92,.4);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.timeline-content img{
+    width:100%;
+    height:240px;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:.5s ease;
+}
+
+.timeline-content:hover img{
+    transform:scale(1.05);
+}
+
+.timeline-content h5{
+    color:var(--gold);
+
+    font-family:var(--font-display);
+
+    padding:1.5rem 1.5rem .5rem;
+
+    margin:0;
+}
+
+.timeline-content p{
+    color:rgba(242,230,217,.7);
+
+    padding:0 1.5rem 1.5rem;
+
+    line-height:1.7;
+
+    margin:0;
+}
+
+/* MOBILE */
+@media(max-width:991px){
+
+    .timeline::before{
+        left:30px;
+    }
+
+    .timeline-item{
+        width:100%;
+        left:0 !important;
+        padding-left:80px;
+        padding-right:20px;
+        text-align:left !important;
+    }
+
+    .timeline-dot{
+        left:2px !important;
+        right:auto !important;
+    }
+}
+
+/* ============================================================
+   SUSTAINABILITY SECTION
+   ============================================================ */
+.sustainability-section { background: var(--cream); }
+.sustainability-card {
+  background: var(--white);
+  border-top: 3px solid var(--gold);
+  padding: 2.5rem 2rem; text-align: center;
+  box-shadow: 0 4px 30px rgba(44,29,20,0.08);
+  transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s;
+}
+.sustainability-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(44,29,20,0.15);
+}
+.sustainability-card i {
+  font-size: 2.2rem; color: var(--gold);
+  display: block; margin-bottom: 1.2rem;
+  transition: transform 0.4s var(--ease-luxury);
+}
+.sustainability-card:hover i { transform: scale(1.2) rotate(-8deg); }
+.sustainability-card h5 {
+  font-family: var(--font-display); font-size: 1.1rem;
+  color: var(--void); margin-bottom: 0.7rem; font-weight: 600;
+}
+.sustainability-card p { font-size: 0.88rem; color: #6a4f3d; line-height: 1.7; margin-bottom: 1rem; }
+.sustain-badge {
+  display: inline-block; font-size: 0.72rem;
+  padding: 0.3rem 0.9rem; background: rgba(192,139,92,0.12);
+  color: var(--gold); letter-spacing: 0.05em;
+  border: 1px solid rgba(192,139,92,0.3);
+}
+.sustainability-stats { border-top: 1px solid rgba(192,139,92,0.3); padding-top: 3rem; }
+.sustainability-stats .col-4 { padding: 1rem; }
+.sustainability-stats span {
+  font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem);
+  font-weight: 900; color: var(--gold); display: block; line-height: 1;
+}
+.sustainability-stats p { font-size: 0.78rem; color: #8a6a55; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.4rem; }
+
+/* ============================================================
+   WORLD MAP SECTION
+   ============================================================ */
+.world-map-section { background: var(--void); }
+.world-map-container {
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 80px rgba(0,0,0,0.6);
+}
+.map-bg { width: 100%; display: block; filter: brightness(0.4) sepia(20%); }
+.map-markers { position: absolute; inset: 0; }
+.marker {
+  position: absolute; cursor: default;
+  display: flex; flex-direction: column; align-items: center;
+}
+.marker span {
+  background: rgba(15,11,8,0.85); backdrop-filter: blur(8px);
+  color: var(--cream); font-size: 0.72rem; padding: 0.3rem 0.7rem;
+  white-space: nowrap; margin-bottom: 0.4rem;
+  border: 1px solid rgba(192,139,92,0.4);
+}
+.marker-pulse {
+  width: 12px; height: 12px; background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(192,139,92,0.6);
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0    rgba(192,139,92,0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(192,139,92,0);   }
+  100% { box-shadow: 0 0 0 0    rgba(192,139,92,0);   }
+}
+.marker-colombia  { top: 35%; left: 22%; }
+.marker-ethiopia  { top: 38%; left: 57%; }
+.marker-brazil    { top: 55%; left: 27%; }
+.marker-guatemala { top: 33%; left: 18%; }
+.origin-card {
+  background: rgba(192,139,92,0.06);
+  border: 1px solid rgba(192,139,92,0.2);
+  padding: 1.5rem; text-align: center;
+  transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease-luxury);
+}
+.origin-card:hover {
+  background: rgba(192,139,92,0.12); border-color: var(--gold);
+  transform: translateY(-5px);
+}
+.origin-card h6 { font-family: var(--font-display); color: var(--cream); margin-bottom: 0.4rem; font-size: 1rem; }
+.origin-card p { font-size: 0.8rem; color: rgba(242,230,217,0.55); margin: 0; }
+
+/* ============================================================
+   TEAM SECTION
+   ============================================================ */
+.team-section { background: var(--cream); }
+.team-card {
+  background: var(--white);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-luxury), box-shadow 0.5s;
+}
+.team-card:hover { transform: translateY(-12px); box-shadow: 0 30px 80px rgba(44,29,20,0.2); }
+.team-img-wrap {
+  position: relative; overflow: hidden; height: 300px;
+}
+.team-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s var(--ease-luxury), filter 0.5s;
+  filter: grayscale(30%);
+}
+.team-card:hover .team-img-wrap img { transform: scale(1.08); filter: grayscale(0%); }
+.team-social {
+  position: absolute; bottom: 1rem; right: 1rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s var(--ease-luxury);
+}
+.team-card:hover .team-social { opacity: 1; transform: translateY(0); }
+.team-social a {
+  width: 36px; height: 36px; background: var(--gold); color: var(--void);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.9rem;
+  transition: background 0.3s;
+}
+.team-social a:hover { background: var(--void); color: var(--gold); }
+.team-info { padding: 1.5rem; border-top: 2px solid rgba(192,139,92,0.2); }
+.team-info h6 {
+  font-family: var(--font-display); font-size: 1.1rem;
+  color: var(--void); margin-bottom: 0.2rem; font-weight: 600;
+}
+.team-info span {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+  display: block; margin-bottom: 0.6rem;
+}
+.team-info p { font-size: 0.85rem; color: #7a5a48; line-height: 1.6; margin: 0; }
+.featured-team { box-shadow: 0 15px 50px rgba(44,29,20,0.18); }
+.featured-team .team-info { border-top-color: var(--gold); border-top-width: 3px; }
+
+/* ============================================================
+   PHILOSOPHY SECTION
+   ============================================================ */
+.philosophy-section { background: var(--void); }
+.philosophy-text { padding-right: 3rem; }
+.philosophy-quote {
+  font-family: var(--font-serif); font-size: 1.1rem; font-style: italic;
+  line-height: 1.85; color: rgba(242,230,217,0.8);
+  border-left: 2px solid var(--gold); padding-left: 1.5rem;
+  margin: 1.5rem 0;
+}
+.philosophy-desc { font-size: 0.88rem; color: rgba(242,230,217,0.55); line-height: 1.8; }
+.philosophy-image { overflow: hidden; }
+.philosophy-image img {
+  width: 100%; height: 520px; object-fit: cover; display: block;
+  filter: sepia(15%) contrast(1.1);
+  box-shadow: -20px 20px 0 var(--gold);
+  transition: transform 0.7s var(--ease-luxury), filter 0.5s;
+}
+.philosophy-image img:hover { transform: scale(1.03); filter: sepia(0%) contrast(1.15); }
+
+/* ============================================================
+   BTS VIDEO SECTION
+   ============================================================ */
+.bts-video-section {
+  position: relative; height: 70vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.bts-video-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+  filter: brightness(0.35) sepia(20%);
+}
+.bts-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(135deg, rgba(15,11,8,0.7), rgba(27,20,15,0.4));
+}
+.bts-content { position: relative; z-index: 2; }
+.video-heading-light {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900; color: var(--white);
+  text-shadow: 0 4px 40px rgba(0,0,0,0.6);
+  margin: 0.5rem 0 1.5rem;
+}
+.btn-play-cinematic {
+  font-family: var(--font-sans); font-size: 0.8rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; color: var(--cream);
+  border: 1px solid rgba(242,230,217,0.4);
+  padding: 0.9rem 2.5rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-play-cinematic i { font-size: 1.1rem; color: var(--gold); }
+.btn-play-cinematic:hover {
+  background: rgba(192,139,92,0.15); border-color: var(--gold); color: var(--gold);
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials-section { background: var(--abyss); }
+.testimonial-card {
+  background: rgba(192,139,92,0.04);
+  border: 1px solid rgba(192,139,92,0.15);
+  padding: 2.5rem;
+  transition: transform 0.5s var(--ease-luxury), box-shadow 0.5s, border-color 0.4s;
+}
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+  border-color: rgba(192,139,92,0.4);
+}
+.featured-testi {
+  border-color: rgba(192,139,92,0.4);
+  background: rgba(192,139,92,0.08);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.testi-stars i { color: var(--gold); font-size: 0.85rem; margin-right: 1px; }
+.testi-text {
+  font-family: var(--font-serif); font-size: 1.05rem;
+  font-style: italic; line-height: 1.8;
+  color: rgba(242,230,217,0.85); margin-bottom: 1.5rem;
+}
+.testi-author { display: flex; align-items: center; gap: 0.85rem; }
+.testi-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.testi-author strong { display: block; font-size: 0.88rem; color: var(--cream); font-weight: 600; }
+.testi-author span { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; }
+
+/* ============================================================
+   LOCATIONS SECTION
+   ============================================================ */
+.locations-section { background: var(--cream); }
+.location-card {
+  background: var(--white); text-align: center; padding: 2.5rem 1.5rem;
+  border-bottom: 3px solid transparent;
+  box-shadow: 0 4px 25px rgba(44,29,20,0.07);
+  transition: border-color 0.3s, transform 0.4s var(--ease-luxury), box-shadow 0.4s;
+}
+.location-card:hover {
+  border-bottom-color: var(--gold); transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(44,29,20,0.15);
+}
+.location-card i { font-size: 2rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+.location-card h6 { font-family: var(--font-display); font-size: 1.1rem; color: var(--void); margin-bottom: 0.6rem; font-weight: 600; }
+.location-card p { font-size: 0.82rem; color: #6a4f3d; line-height: 1.7; }
+.location-cta {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.75rem; letter-spacing: 0.15em; color: var(--gold);
+  text-decoration: none; border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px; transition: color 0.3s, border-color 0.3s;
+}
+.location-cta:hover { color: var(--roast); border-color: var(--roast); }
+
+/* ============================================================
+   CAREERS SECTION
+   ============================================================ */
+.careers-section { background: var(--void); }
+.career-card {
+  background: rgba(192,139,92,0.05);
+  border: 1px solid rgba(192,139,92,0.2);
+  padding: 2rem;
+  transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease-luxury);
+}
+.career-card:hover {
+  background: rgba(192,139,92,0.1); border-color: var(--gold);
+  transform: translateY(-6px);
+}
+.career-card h6 { font-family: var(--font-display); font-size: 1.05rem; color: var(--cream); margin-bottom: 0.4rem; }
+.career-card p { font-size: 0.82rem; color: rgba(242,230,217,0.5); margin-bottom: 1rem; }
+.career-badge {
+  font-family: var(--font-sans); font-size: 0.72rem;
+  letter-spacing: 0.15em; color: var(--gold);
+  cursor: pointer; transition: color 0.3s;
+}
+.career-badge:hover { color: var(--cream); }
+.career-benefits { font-size: 0.82rem; color: rgba(242,230,217,0.45); margin-top: 1rem; }
+.career-benefits i { color: var(--gold); }
+
+/* ============================================================
+   EXPERIENCE STATS
+   ============================================================ */
+.experience-stats { background: var(--roast); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+}
+.stat-card {
+  padding: 3rem 1rem; text-align: center;
+  border-right: 1px solid rgba(242,230,217,0.1);
+  transition: background 0.3s;
+}
+.stat-card:last-child { border-right: none; }
+.stat-card:hover { background: rgba(192,139,92,0.1); }
+.stat-number {
+  font-family: var(--font-display); font-size: clamp(2.5rem,4vw,3.8rem);
+  font-weight: 900; color: var(--gold);
+}
+.stat-plus { font-family: var(--font-display); font-size: 2rem; color: var(--gold); vertical-align: super; }
+.stat-card p { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242,230,217,0.6); margin-top: 0.5rem; }
+
+/* ============================================================
+   GALLERY SECTION
+   ============================================================ */
+.gallery-section { background: var(--abyss); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: auto auto;
+  gap: 8px;
+}
+.gallery-item { position: relative; overflow: hidden; cursor: zoom-in; }
+.gallery-item.gi-tall { grid-row: span 2; }
+.gallery-item.gi-wide { grid-column: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  min-height: 200px;
+  filter: brightness(0.85) sepia(15%);
+  transition: transform 0.7s var(--ease-luxury), filter 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.08); filter: brightness(1) sepia(0%); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(15,11,8,0.5);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.4s;
+}
+.gallery-overlay i { font-size: 1.8rem; color: var(--cream); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.faq-about-section { background: var(--void); }
+.luxury-accordion .accordion-item {
+  background: transparent;
+  border: none; border-bottom: 1px solid rgba(192,139,92,0.2);
+  margin-bottom: 0;
+}
+.luxury-accordion .accordion-button {
+  background: transparent; color: var(--cream);
+  font-family: var(--font-sans); font-size: 0.92rem;
+  font-weight: 500; padding: 1.4rem 1rem;
+  box-shadow: none; border: none;
+  transition: color 0.3s;
+}
+.luxury-accordion .accordion-button:not(.collapsed) { color: var(--gold); }
+.luxury-accordion .accordion-button::after {
+  filter: invert(1) sepia(1) saturate(2) hue-rotate(10deg);
+}
+.luxury-accordion .accordion-collapse { border: none; }
+.luxury-accordion .accordion-body {
+  font-size: 0.88rem; color: rgba(242,230,217,0.6);
+  line-height: 1.8; padding: 0 1rem 1.4rem;
+}
+
+/* ============================================================
+   INSTAGRAM / SOCIAL
+   ============================================================ */
+.instagram-premium { background: var(--cream); }
+.insta-grid-premium {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 6px;
+}
+.insta-item { position: relative; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+.insta-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.6s var(--ease-luxury), filter 0.4s;
+  filter: grayscale(20%);
+}
+.insta-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+.insta-hover {
+  position: absolute; inset: 0;
+  background: rgba(15,11,8,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.4s;
+}
+.insta-hover i { font-size: 1.6rem; color: var(--cream); }
+.insta-item:hover .insta-hover { opacity: 1; }
+
+/* ============================================================
+   LUXURY CTA BANNER
+   ============================================================ */
+.luxury-cta-banner {
+  position: relative; padding: 7rem 0; overflow: hidden;
+  display: flex; align-items: center;
+}
+.cta-bg-img {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  filter: brightness(0.3) sepia(20%); z-index: 0;
+  transform: scale(1.05);
+  transition: transform 8s linear;
+}
+.cta-bg-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(135deg, rgba(15,11,8,0.85), rgba(44,29,20,0.6));
+}
+.luxury-cta-banner .container { position: relative; z-index: 2; }
+.luxury-cta-banner h2 {
+  font-family: var(--font-display); font-size: clamp(2rem,5vw,4rem);
+  font-weight: 900; color: var(--white); margin-bottom: 1rem;
+}
+.luxury-cta-banner p { font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; color: rgba(242,230,217,0.75); margin-bottom: 2rem; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.newsletter-premium { background: var(--roast); }
+.newsletter-wrap { text-align: center; max-width: 600px; margin: 0 auto; }
+.newsletter-wrap h3 {
+  font-family: var(--font-display); font-size: 1.8rem;
+  color: var(--cream); margin-bottom: 0.5rem;
+}
+.newsletter-wrap p { font-size: 0.9rem; color: rgba(242,230,217,0.65); margin-bottom: 1.5rem; }
+.newsletter-form { display: flex; gap: 0; margin-bottom: 0.75rem; }
+.newsletter-form input {
+  flex: 1; padding: 0.9rem 1.2rem;
+  background: rgba(15,11,8,0.5); border: 1px solid rgba(192,139,92,0.3);
+  border-right: none; color: var(--cream); font-family: var(--font-sans);
+  font-size: 0.88rem; outline: none;
+  transition: border-color 0.3s;
+}
+.newsletter-form input::placeholder { color: rgba(242,230,217,0.35); }
+.newsletter-form input:focus { border-color: var(--gold); }
+.newsletter-form button {
+  background: var(--gold); color: var(--void);
+  border: none; padding: 0.9rem 1.5rem;
+  font-family: var(--font-sans); font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+  transition: background 0.3s, color 0.3s;
+}
+.newsletter-form button:hover { background: var(--gold-lt); }
+.newsletter-wrap small { font-size: 0.72rem; color: rgba(242,230,217,0.35); }
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+.contact-section { background: var(--cream); }
+.contact-info-list { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-info-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--gold); color: var(--void);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.contact-info-item strong { font-size: 0.85rem; color: var(--void); font-weight: 600; display: block; }
+.contact-info-item p { font-size: 0.82rem; color: #7a5a48; margin: 0; line-height: 1.6; }
+.contact-form-wrap { background: var(--white); padding: 2.5rem; box-shadow: 0 10px 50px rgba(44,29,20,0.1); }
+.luxury-input {
+  width: 100%; padding: 0.9rem 1.1rem;
+  background: var(--cream); border: 1px solid rgba(192,139,92,0.25);
+  color: var(--void); font-family: var(--font-sans); font-size: 0.88rem;
+  outline: none; border-radius: 0;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.luxury-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(192,139,92,0.1);
+}
+.luxury-input::placeholder { color: #b09585; }
+textarea.luxury-input { resize: vertical; }
+.btn-luxury.w-100 { width: 100%; text-align: center; justify-content: center; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.luxury-footer { background: var(--void); border-top: 1px solid rgba(192,139,92,0.15); }
+.footer-top { padding: 4rem 0; }
+.footer-logo {
+  font-family: var(--font-display); font-size: 1.4rem;
+  color: var(--cream); text-decoration: none;
+  display: inline-block; margin-bottom: 1rem;
+}
+.footer-about { font-size: 0.85rem; color: rgba(242,230,217,0.45); line-height: 1.8; max-width: 280px; }
+.footer-socials { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+.footer-socials a {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(192,139,92,0.3);
+  color: rgba(242,230,217,0.5);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.footer-socials a:hover { background: var(--gold); color: var(--void); border-color: var(--gold); }
+.footer-heading {
+  font-family: var(--font-sans); font-size: 0.7rem;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem; font-weight: 600;
+}
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  font-size: 0.85rem; color: rgba(242,230,217,0.45); text-decoration: none;
+  transition: color 0.3s; padding-left: 0.5rem; border-left: 1px solid transparent;
+}
+.footer-links a:hover { color: var(--gold); border-left-color: var(--gold); }
+.footer-newsletter { display: flex; gap: 0; }
+.footer-newsletter input {
+  flex: 1; padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(192,139,92,0.2);
+  border-right: none; color: var(--cream); font-family: var(--font-sans);
+  font-size: 0.82rem; outline: none;
+}
+.footer-newsletter input::placeholder { color: rgba(242,230,217,0.25); }
+.footer-newsletter button {
+  background: var(--gold); color: var(--void); border: none;
+  padding: 0.7rem 1.2rem; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; cursor: pointer;
+  transition: background 0.3s;
+}
+.footer-newsletter button:hover { background: var(--gold-lt); }
+.footer-bottom {
+  border-top: 1px solid rgba(192,139,92,0.1); padding: 1.2rem 0;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(242,230,217,0.3); margin: 0; }
+
+/* ============================================================
+   WHATSAPP FLOAT
+   ============================================================ */
+.whatsapp-float {
+  position: fixed; bottom: 5.5rem; right: 1.5rem; z-index: 500;
+  background: #25D366; color: white;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.1rem; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  font-size: 0.78rem; font-family: var(--font-sans);
+  font-weight: 600; letter-spacing: 0.05em;
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s;
+  animation: waBounce 3s ease-in-out infinite;
+  border-radius: 10px;
+}
+@keyframes waBounce {
+  0%,100% { transform: translateY(0);   }
+  50%      { transform: translateY(-5px); }
+}
+.whatsapp-float:hover {
+  transform: scale(1.06) translateY(-3px);
+  box-shadow: 0 14px 40px rgba(37,211,102,0.5);
+  color: white;
+  animation: none;
+}
+.whatsapp-float i { font-size: 1.1rem; }
+.whatsapp-float span { display: none; }
+@media (min-width: 576px) { .whatsapp-float span { display: inline; } }
+
+/* ============================================================
+   STICKY MOBILE CTA
+   ============================================================ */
+.sticky-mobile-cta {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 600;
+  display: none; /* shown on mobile via JS */
+}
+.mobile-cta-btn {
+  flex: 1; padding: 0.9rem;
+  text-align: center; text-decoration: none;
+  font-family: var(--font-sans); font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: opacity 0.3s;
+}
+.mobile-cta-btn.contact { background: var(--gold); color: var(--void); }
+.mobile-cta-btn.reserve { background: var(--void); color: var(--gold); border-top: 1px solid rgba(192,139,92,0.3); }
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed; bottom: 9rem; right: 1.5rem; z-index: 500;
+  width: 42px; height: 42px;
+  background: var(--gold); color: var(--void);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  opacity: 0; visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.4s, visibility 0.4s, transform 0.4s var(--ease-luxury), background 0.3s;
+  border-radius: 10px;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--gold-lt); }
+
+/* ============================================================
+   REVEAL ANIMATIONS (JS-driven)
+   ============================================================ */
+[data-aos] {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
+}
+[data-aos="fade-right"] { transform: translateX(-30px); }
+[data-aos="fade-left"]  { transform: translateX(30px);  }
+[data-aos].aos-animate  { opacity: 1; transform: none; }
+
+/* transition delay helpers */
+[data-aos-delay="100"] { transition-delay: 0.1s; }
+[data-aos-delay="200"] { transition-delay: 0.2s; }
+[data-aos-delay="300"] { transition-delay: 0.3s; }
+[data-aos-delay="400"] { transition-delay: 0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 991px) {
+  .philosophy-text { padding-right: 0; margin-bottom: 2rem; }
+  .philosophy-image img { height: 380px; box-shadow: none; }
+  .timeline::before { display: none; }
+  .timeline-item, .timeline-item.right { flex-direction: column; align-items: center; }
+  .timeline-dot { margin: 0 0 1rem; }
+  .timeline-content { width: 100%; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .stat-card:nth-child(2) { border-right: none; }
+  .founder-text-side { padding: 2rem; }
+}
+@media (max-width: 767px) {
+  section { padding: 3.5rem 0; }
+  .brand-story-overlay-img { display: none; }
+  .insta-grid-premium { grid-template-columns: repeat(2,1fr); }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item.gi-tall { grid-row: span 1; }
+  .gallery-item.gi-wide { grid-column: span 2; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { border-right: 1px solid rgba(192,139,92,0.3); border-bottom: none; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .sticky-mobile-cta { display: flex; }
+  body { padding-bottom: 52px; }
+  .timeline-content img { height: 160px; }
+  .team-img-wrap { height: 240px; }
+  .page-hero { height: 55vh; }
+}
+@media (max-width: 480px) {
+  .insta-grid-premium { grid-template-columns: repeat(2,1fr); }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.gi-wide { grid-column: span 1; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING DECORATIVE ELEMENTS -->
+<div class="floating-beans-bg">
+  <div class="float-bean bean-1">🫘</div>
+  <div class="float-bean bean-2">✨</div>
+  <div class="float-bean bean-3">☕</div>
+  <div class="glow-circle glow-about-1"></div>
+  <div class="glow-circle glow-about-2"></div>
+</div>
+
+<div class="grain-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top luxury-navbar" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand luxury-logo" href="index.html"><span class="logo-icon">☕</span> BrewCraft</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="hamburger-icon"><span></span><span></span><span></span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservation.html">Reservation</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-luxury-outline" href="menu.html">Order Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400&q=80')">
+  <div class="page-hero-overlay"></div>
+  <div class="container position-relative text-center">
+    <p class="section-eyebrow gold" data-aos="fade-up">Our Story</p>
+    <h1 class="page-hero-title" data-aos="fade-up" data-aos-delay="100">About BrewCraft</h1>
+    <p class="page-hero-sub" data-aos="fade-up" data-aos-delay="200">A passion poured into every cup</p>
+  </div>
+</section>
+
+<!-- BRAND STORY SECTION -->
+<section class="brand-story-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="brand-story-image-wrap">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=700&q=80" alt="Coffee Shop Interior" class="brand-story-img" />
+          <div class="brand-story-overlay-img">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300&q=80" alt="Coffee art" />
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <p class="section-eyebrow">Our Heritage</p>
+        <h2 class="section-heading dark">Born from a<br />Passion for Coffee</h2>
+        <p class="section-body dark">
+          BrewCraft began in 2012 with a simple dream: to serve coffee so good it changes how people start their day. What started as a tiny roastery in the heart of the city has grown into a beloved institution with a cult following of devoted coffee lovers.
+        </p>
+        <p class="section-body dark mt-3">
+          We partner directly with farmers across Ethiopia, Colombia, Guatemala, and Brazil — paying fair prices and building lasting relationships that ensure the most exceptional beans reach your cup.
+        </p>
+        <div class="brand-numbers row g-3 mt-4">
+          <div class="col-4"><div class="brand-num"><span class="num">12+</span><span class="label">Years</span></div></div>
+          <div class="col-4"><div class="brand-num"><span class="num">50K+</span><span class="label">Customers</span></div></div>
+          <div class="col-4"><div class="brand-num"><span class="num">8</span><span class="label">Awards</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER MESSAGE SECTION -->
+<section class="founder-section">
+  <div class="container">
+    <div class="founder-card">
+      <div class="row align-items-center g-0">
+        <div class="col-lg-5 founder-image-side">
+          <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=500&q=80" alt="Founder" />
+          <div class="founder-signature">
+            <span>— Jonathan Reyes</span>
+            <span class="founder-title">Founder & Master Roaster</span>
+          </div>
+        </div>
+        <div class="col-lg-7 founder-text-side">
+          <p class="section-eyebrow gold">Message From Our Founder</p>
+          <h2 class="section-heading dark">Coffee is a Craft, Not a Commodity</h2>
+          <p class="founder-quote">"I believe every bean has a story — from misty mountains in Ethiopia to our small-batch roastery. My journey started in a tiny garage with a used roaster and an obsession for perfection. Today, BrewCraft honors that same dedication in every single cup."</p>
+          <div class="founder-deco"><i class="bi bi-cup-hot-fill"></i></div>
+          <p class="founder-sub">What drives us isn't just great coffee — it's the people behind it, the land that grows it, and the ritual that brings us together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS & ACHIEVEMENTS -->
+<section class="awards-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Recognition</p>
+      <h2 class="section-heading light">Awards & Milestones</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6"><div class="award-card"><i class="bi bi-trophy-fill"></i><h6>Best Specialty Coffee 2023</h6><p>Global Coffee Awards</p><div class="award-year">2023</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="award-card"><i class="bi bi-star-fill"></i><h6>Global Roaster Award</h6><p>International Coffee Expo</p><div class="award-year">2022</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="award-card"><i class="bi bi-tree-fill"></i><h6>Sustainable Café Recognition</h6><p>Green Earth Initiative</p><div class="award-year">2024</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="award-card"><i class="bi bi-gem-fill"></i><h6>Luxury Coffee House</h6><p>World Coffee Guide</p><div class="award-year">2023</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE MAKING TIMELINE -->
+<section class="timeline-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">The Process</p>
+      <h2 class="section-heading light">From Bean to Cup</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot">01</div>
+        <div class="timeline-content">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80" alt="Sourcing" />
+          <h5>Ethical Sourcing</h5>
+          <p>We travel to origin farms, personally selecting the finest single-origin green beans at peak harvest.</p>
+        </div>
+      </div>
+      <div class="timeline-item right" data-aos="fade-left">
+        <div class="timeline-dot">02</div>
+        <div class="timeline-content">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Roasting" />
+          <h5>Artisan Roasting</h5>
+          <p>Our master roasters coax out complex flavour profiles using precise temperature profiles developed over years.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot">03</div>
+        <div class="timeline-content">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80" alt="Brewing" />
+          <h5>Expert Brewing</h5>
+          <p>Every cup is extracted at the precise temperature, pressure, and timing for a flawless result.</p>
+        </div>
+      </div>
+      <div class="timeline-item right" data-aos="fade-left">
+        <div class="timeline-dot">04</div>
+        <div class="timeline-content">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Serving" />
+          <h5>Served with Love</h5>
+          <p>Your drink arrives beautifully crafted, hot or cold, with care and a genuine smile from our team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY SECTION -->
+<section class="sustainability-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Ethical & Green</p>
+      <h2 class="section-heading dark">Sustainability at Heart</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="sustainability-card"><i class="bi bi-tree"></i><h5>Organic Sourcing</h5><p>100% certified organic beans from Rainforest Alliance farms.</p><div class="sustain-badge">🌱 Certified</div></div></div>
+      <div class="col-md-4"><div class="sustainability-card"><i class="bi bi-recycle"></i><h5>Eco Packaging</h5><p>Compostable cups, lids, and straws — no single-use plastic.</p><div class="sustain-badge">♻️ 100% Recyclable</div></div></div>
+      <div class="col-md-4"><div class="sustainability-card"><i class="bi bi-person-heart"></i><h5>Ethical Farming</h5><p>Direct trade ensures farmers earn 25% above fair trade minimum.</p><div class="sustain-badge">🤝 Fair Trade Plus</div></div></div>
+    </div>
+    <div class="sustainability-stats row text-center mt-5">
+      <div class="col-4"><span>98%</span><p>Compostable Waste</p></div>
+      <div class="col-4"><span>1,200+</span><p>Trees Planted</p></div>
+      <div class="col-4"><span>500+</span><p>Farmer Partners</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE FARM WORLD MAP -->
+<section class="world-map-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Global Origins</p>
+      <h2 class="section-heading light">Where Our Beans Travel</h2>
+    </div>
+    <div class="world-map-container">
+      <div class="map-markers">
+        <div class="marker marker-colombia"><span>🇨🇴 Colombia</span><div class="marker-pulse"></div></div>
+        <div class="marker marker-ethiopia"><span>🇪🇹 Ethiopia</span><div class="marker-pulse"></div></div>
+        <div class="marker marker-brazil"><span>🇧🇷 Brazil</span><div class="marker-pulse"></div></div>
+        <div class="marker marker-guatemala"><span>🇬🇹 Guatemala</span><div class="marker-pulse"></div></div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1000&q=80" alt="World Map" class="map-bg" />
+    </div>
+    <div class="origin-cards row g-4 mt-4">
+      <div class="col-md-3"><div class="origin-card"><h6>🇨🇴 Colombia</h6><p>Medium roast · Caramel & Nutty</p></div></div>
+      <div class="col-md-3"><div class="origin-card"><h6>🇪🇹 Ethiopia</h6><p>Light roast · Berry & Floral</p></div></div>
+      <div class="col-md-3"><div class="origin-card"><h6>🇧🇷 Brazil</h6><p>Dark roast · Chocolate & Spice</p></div></div>
+      <div class="col-md-3"><div class="origin-card"><h6>🇬🇹 Guatemala</h6><p>Medium-dark · Cocoa & Citrus</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BARISTA TEAM SECTION -->
+<section class="team-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow">Our People</p>
+      <h2 class="section-heading dark">Meet the Team</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Marco" />
+            <div class="team-social"><a href="#"><i class="bi bi-instagram"></i></a></div>
+          </div>
+          <div class="team-info"><h6>Marco D'Amico</h6><span>Head Barista</span><p>8 years crafting perfection, one cup at a time.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-card featured-team">
+          <div class="team-img-wrap">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Sofia" />
+            <div class="team-social"><a href="#"><i class="bi bi-instagram"></i></a></div>
+          </div>
+          <div class="team-info"><h6>Sofia Chen</h6><span>Master Roaster</span><p>Turning green beans into liquid gold since 2014.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Amara" />
+            <div class="team-social"><a href="#"><i class="bi bi-instagram"></i></a></div>
+          </div>
+          <div class="team-info"><h6>Amara Williams</h6><span>Coffee Trainer</span><p>Teaching the art and science of great espresso.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" alt="James" />
+            <div class="team-social"><a href="#"><i class="bi bi-instagram"></i></a></div>
+          </div>
+          <div class="team-info"><h6>James Park</h6><span>Pastry Chef</span><p>Pairing perfect pastries with every great brew.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY SECTION -->
+<section class="philosophy-section dark-bg">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 philosophy-text" data-aos="fade-right">
+        <p class="section-eyebrow gold">Our Philosophy</p>
+        <h2 class="section-heading light">Coffee is Art.<br />Brewing is Ritual.</h2>
+        <div class="philosophy-quote">"We don't just serve coffee — we curate experiences. Every extraction tells a story of patience, craft, and obsession."</div>
+        <p class="philosophy-desc">Handcrafted perfection means rejecting shortcuts. From our custom-built roasters to the ceramic cups we pour into, we believe that luxury lives in the details.</p>
+      </div>
+      <div class="col-lg-6 philosophy-image" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Pouring coffee" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEHIND-THE-SCENES VIDEO -->
+<section class="bts-video-section">
+  <div class="bts-overlay"></div>
+  <video autoplay muted loop playsinline class="bts-video-bg">
+    <source src="2.mp4" type="video/mp4" />
+  </video>
+  <div class="container bts-content text-center">
+    <span class="section-eyebrow gold">Behind the Brew</span>
+    <h2 class="video-heading-light">Witness the Craft</h2>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Reviews</p>
+      <h2 class="section-heading light">What People Say</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card">
+          <div class="testi-stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"BrewCraft completely changed how I think about coffee. The story, the craft, the team — it's all exceptional."</p>
+          <div class="testi-author"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="Sarah" /><div><strong>Sarah Mitchell</strong><span>Coffee Enthusiast</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card featured-testi">
+          <div class="testi-stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"The transparency about sourcing and the respect for farmers makes me proud to be a regular. Great ethics, great coffee."</p>
+          <div class="testi-author"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James" /><div><strong>James Rodriguez</strong><span>Sustainability Writer</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="testimonial-card">
+          <div class="testi-stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"I brought a delegation of food writers here and they were all blown away. Phenomenal roasting and service."</p>
+          <div class="testi-author"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" alt="Emma" /><div><strong>Emma Thompson</strong><span>Food Editor</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE LOCATIONS -->
+<section class="locations-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Find Us</p>
+      <h2 class="section-heading dark">Global Locations</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3"><div class="location-card"><i class="bi bi-building"></i><h6>New York</h6><p>42 Roastery Lane, NY 10001<br />Mon–Sun: 7am–9pm</p><a href="reservation.html" class="location-cta">Reserve →</a></div></div>
+      <div class="col-md-3"><div class="location-card"><i class="bi bi-building"></i><h6>London</h6><p>15 Kensington High St, W8 5NP<br />Mon–Sun: 8am–10pm</p><a href="reservation.html" class="location-cta">Reserve →</a></div></div>
+      <div class="col-md-3"><div class="location-card"><i class="bi bi-building"></i><h6>Dubai</h6><p>Downtown Dubai, Sheikh Zayed Rd<br />Mon–Sun: 7am–11pm</p><a href="reservation.html" class="location-cta">Reserve →</a></div></div>
+      <div class="col-md-3"><div class="location-card"><i class="bi bi-building"></i><h6>Tokyo</h6><p>2-14-6 Shibuya, Tokyo 150-0002<br />Mon–Sun: 8am–9pm</p><a href="reservation.html" class="location-cta">Reserve →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS PREVIEW -->
+<section class="careers-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Join The Brew</p>
+      <h2 class="section-heading light">Careers at BrewCraft</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="career-card"><h6>☕ Senior Barista</h6><p>Full-time · New York</p><div class="career-badge">Apply Now →</div></div></div>
+      <div class="col-md-4"><div class="career-card"><h6>🫘 Coffee Specialist</h6><p>Full-time · London</p><div class="career-badge">Apply Now →</div></div></div>
+      <div class="col-md-4"><div class="career-card"><h6>🏢 Café Manager</h6><p>Full-time · Dubai</p><div class="career-badge">Apply Now →</div></div></div>
+    </div>
+    <div class="career-benefits text-center mt-4"><p><i class="bi bi-heart-fill"></i> Health insurance · <i class="bi bi-cup-hot-fill"></i> Free coffee · <i class="bi bi-graph-up"></i> Growth opportunities</p></div>
+  </div>
+</section>
+
+<!-- COFFEE EXPERIENCE STATS -->
+<section class="experience-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-number" data-target="12">0</span><span class="stat-plus">+</span><p>Years of Excellence</p></div>
+      <div class="stat-card"><span class="stat-number" data-target="50000">0</span><span class="stat-plus">K+</span><p>Happy Customers</p></div>
+      <div class="stat-card"><span class="stat-number" data-target="25">0</span><span class="stat-plus"></span><p>Global Cafés</p></div>
+      <div class="stat-card"><span class="stat-number" data-target="30">0</span><span class="stat-plus">+</span><p>Premium Blends</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section about-gallery">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Gallery</p>
+      <h2 class="section-heading light">Behind the Brew</h2>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up">
+      <div class="gallery-item gi-tall"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Coffee art" /><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400&q=80" alt="Coffee shop" /><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80" alt="Beans" /><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      <div class="gallery-item gi-wide"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Coffee beans" /><div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="faq-about-section dark-bg">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Common Questions</p>
+      <h2 class="section-heading light">Everything You Need to Know</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion luxury-accordion" id="aboutFaq">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faqAbout1">Where are your beans sourced from?</button>
+            </h2>
+            <div id="faqAbout1" class="accordion-collapse collapse show">
+              <div class="accordion-body">We source single-origin beans from Colombia, Ethiopia, Brazil, and Guatemala through direct trade relationships.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqAbout2">Do you support sustainable farming?</button>
+            </h2>
+            <div id="faqAbout2" class="accordion-collapse collapse">
+              <div class="accordion-body">Absolutely. We pay premiums 25% above fair trade and partner exclusively with Rainforest Alliance certified farms.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqAbout3">Can I franchise BrewCraft?</button>
+            </h2>
+            <div id="faqAbout3" class="accordion-collapse collapse">
+              <div class="accordion-body">We're exploring select partnerships. Contact our expansion team for details.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faqAbout4">Do you offer training programs?</button>
+            </h2>
+            <div id="faqAbout4" class="accordion-collapse collapse">
+              <div class="accordion-body">Yes! Our BrewCraft Academy offers barista courses and coffee workshops monthly.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM / SOCIAL -->
+<section class="instagram-premium">
+  <div class="container">
+    <div class="text-center mb-4"><p class="section-eyebrow gold">#BrewCraftLife</p><h2 class="section-heading dark">Join Our Community</h2></div>
+    <div class="insta-grid-premium">
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&q=80" alt="insta1"/><div class="insta-hover"><i class="bi bi-instagram"></i></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&q=80" alt="insta2"/><div class="insta-hover"><i class="bi bi-instagram"></i></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=200&q=80" alt="insta3"/><div class="insta-hover"><i class="bi bi-instagram"></i></div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=80" alt="insta4"/><div class="insta-hover"><i class="bi bi-instagram"></i></div></div>
+    </div>
+    <div class="text-center mt-4"><a href="#" class="btn btn-luxury-outline"><i class="bi bi-instagram me-2"></i>Follow @brewcraft</a></div>
+  </div>
+</section>
+
+<!-- LUXURY CTA BANNER -->
+<section class="luxury-cta-banner">
+  <div class="cta-bg-overlay"></div>
+  <div class="cta-bg-img" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1400&q=80')"></div>
+  <div class="container text-center position-relative">
+    <h2>Experience BrewCraft Today</h2>
+    <p>Discover the finest coffee experience crafted for those who appreciate the exceptional.</p>
+    <div class="cta-buttons">
+      <a href="menu.html" class="btn btn-luxury me-3">Explore Menu →</a>
+      <a href="reservation.html" class="btn btn-luxury-outline">Reserve Table →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM NEWSLETTER -->
+<section class="newsletter-premium">
+  <div class="container">
+    <div class="newsletter-wrap">
+      <h3>☕ Become an Insider</h3>
+      <p>Get 15% off your first order + exclusive coffee stories.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address" id="newsletterEmail" />
+        <button id="newsletterBtn">Subscribe <i class="bi bi-send"></i></button>
+      </div>
+      <small>No spam. Only premium coffee content.</small>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-heading dark">Let's Talk Coffee</h2>
+        <p class="section-body dark">Have questions, event inquiries, or just want to say hello? We'd love to hear from you.</p>
+        <div class="contact-info-list mt-4">
+          <div class="contact-info-item"><div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div><div><strong>Visit Us</strong><p>42 Roastery Lane, Coffee District, NY 10001</p></div></div>
+          <div class="contact-info-item"><div class="contact-icon"><i class="bi bi-clock-fill"></i></div><div><strong>Opening Hours</strong><p>Mon–Fri: 7am–9pm · Sat–Sun: 8am–10pm</p></div></div>
+          <div class="contact-info-item"><div class="contact-icon"><i class="bi bi-telephone-fill"></i></div><div><strong>Call Us</strong><p>+1 (555) 234-5678</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="contact-form-wrap">
+          <div class="row g-3">
+            <div class="col-md-6"><input type="text" class="luxury-input" placeholder="Your Name" /></div>
+            <div class="col-md-6"><input type="email" class="luxury-input" placeholder="Your Email" /></div>
+            <div class="col-12"><input type="text" class="luxury-input" placeholder="Subject" /></div>
+            <div class="col-12"><textarea class="luxury-input" rows="5" placeholder="Your Message"></textarea></div>
+            <div class="col-12"><button class="btn btn-luxury w-100" id="contactSendBtn">Send Message <i class="bi bi-send-fill ms-2"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="luxury-footer" id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo" href="index.html">☕ BrewCraft</a>
+          <p class="footer-about">Crafting exceptional coffee experiences since 2012. Every cup tells a story of passion, quality, and care.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <h6 class="footer-heading">Stay Updated</h6>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address" />
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p class="text-center">© 2024 BrewCraft. All rights reserved.</p></div></div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank"><i class="bi bi-whatsapp"></i><span>Chat with us</span></a>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-mobile-cta" id="mobileCta">
+  <a href="#contact" class="mobile-cta-btn contact">Contact Us</a>
+  <a href="reservation.html" class="mobile-cta-btn reserve">Reserve Table</a>
+</div>
+
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<!-- LIGHTBOX OVERLAY -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(15,11,8,0.97);display:none;align-items:center;justify-content:center;cursor:zoom-out;">
+  <button id="lightboxClose" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#f2e6d9;font-size:2rem;cursor:pointer;line-height:1;">×</button>
+  <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:88vh;object-fit:contain;box-shadow:0 0 80px rgba(0,0,0,0.8);" />
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* -------------------------------------------------------
+     1. NAVBAR SCROLL
+  ------------------------------------------------------- */
+  const nav = document.getElementById('mainNav');
+  function updateNav() {
+    if (window.scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* -------------------------------------------------------
+     2. SCROLL REVEAL (AOS replacement — lightweight)
+  ------------------------------------------------------- */
+  const aosEls = document.querySelectorAll('[data-aos]');
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('aos-animate');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
+  );
+  aosEls.forEach((el) => revealObserver.observe(el));
+
+  /* -------------------------------------------------------
+     3. BACK TO TOP
+  ------------------------------------------------------- */
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) backBtn.classList.add('visible');
+    else backBtn.classList.remove('visible');
+  }, { passive: true });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* -------------------------------------------------------
+     4. ANIMATED COUNTERS
+  ------------------------------------------------------- */
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'), 10);
+    const duration = 2000;
+    const start = performance.now();
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease out quad
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = target >= 1000
+        ? (current / 1000).toFixed(current >= 1000 ? 0 : 1)
+        : current;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target >= 1000
+        ? (target / 1000).toFixed(0)
+        : target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterEls = document.querySelectorAll('.stat-number[data-target]');
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+  counterEls.forEach((el) => counterObserver.observe(el));
+
+  /* -------------------------------------------------------
+     5. GALLERY LIGHTBOX
+  ------------------------------------------------------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  document.querySelectorAll('.gallery-item img').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src.replace('w=400', 'w=1200').replace('w=600', 'w=1400');
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* -------------------------------------------------------
+     6. BTS PLAY BUTTON
+  ------------------------------------------------------- */
+  const btsBtn = document.getElementById('btsPlayBtn');
+  if (btsBtn) {
+    btsBtn.addEventListener('click', () => {
+      const vid = document.querySelector('.bts-video-bg');
+      if (vid) {
+        if (vid.paused) {
+          vid.play();
+          btsBtn.innerHTML = '<i class="bi bi-pause-circle-fill"></i> Pause';
+        } else {
+          vid.pause();
+          btsBtn.innerHTML = '<i class="bi bi-play-circle-fill"></i> Watch Our Story';
+        }
+      }
+    });
+  }
+
+  /* -------------------------------------------------------
+     7. SMOOTH SCROLLING (anchors)
+  ------------------------------------------------------- */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* -------------------------------------------------------
+     8. PARALLAX HERO
+  ------------------------------------------------------- */
+  const heroSection = document.querySelector('.page-hero');
+  if (heroSection) {
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY;
+      heroSection.style.backgroundPositionY = offset * 0.4 + 'px';
+    }, { passive: true });
+  }
+
+  /* -------------------------------------------------------
+     9. NEWSLETTER SUBMIT
+  ------------------------------------------------------- */
+  const newsletterBtn = document.getElementById('newsletterBtn');
+  if (newsletterBtn) {
+    newsletterBtn.addEventListener('click', () => {
+      const emailEl = document.getElementById('newsletterEmail');
+      const email = emailEl ? emailEl.value.trim() : '';
+      if (email && email.includes('@')) {
+        newsletterBtn.innerHTML = '✓ Subscribed!';
+        newsletterBtn.style.background = '#4CAF50';
+        if (emailEl) emailEl.value = '';
+        setTimeout(() => {
+          newsletterBtn.innerHTML = 'Subscribe <i class="bi bi-send"></i>';
+          newsletterBtn.style.background = '';
+        }, 3000);
+      } else {
+        newsletterBtn.innerHTML = '! Enter valid email';
+        newsletterBtn.style.background = '#c0392b';
+        setTimeout(() => {
+          newsletterBtn.innerHTML = 'Subscribe <i class="bi bi-send"></i>';
+          newsletterBtn.style.background = '';
+        }, 2500);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------
+     10. CONTACT FORM FEEDBACK
+  ------------------------------------------------------- */
+  const contactBtn = document.getElementById('contactSendBtn');
+  if (contactBtn) {
+    contactBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      contactBtn.innerHTML = '✓ Message Sent! <i class="bi bi-check-circle ms-2"></i>';
+      contactBtn.style.background = '#4a7c59';
+      contactBtn.style.border = '1px solid #4a7c59';
+      setTimeout(() => {
+        contactBtn.innerHTML = 'Send Message <i class="bi bi-send-fill ms-2"></i>';
+        contactBtn.style.background = '';
+        contactBtn.style.border = '';
+      }, 3000);
+    });
+  }
+
+  /* -------------------------------------------------------
+     11. STICKY MOBILE CTA SHOW/HIDE
+  ------------------------------------------------------- */
+  const mobileCta = document.getElementById('mobileCta');
+  if (mobileCta && window.innerWidth <= 768) {
+    mobileCta.style.display = 'flex';
+  }
+  window.addEventListener('resize', () => {
+    if (mobileCta) {
+      mobileCta.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+    }
+  });
+
+  /* -------------------------------------------------------
+     12. CTA BG SLOW ZOOM
+  ------------------------------------------------------- */
+  const ctaBg = document.querySelector('.cta-bg-img');
+  if (ctaBg) {
+    ctaBg.style.transform = 'scale(1.05)';
+    ctaBg.style.transition = 'transform 12s linear';
+    setTimeout(() => { ctaBg.style.transform = 'scale(1.12)'; }, 100);
+  }
+
+  /* -------------------------------------------------------
+     13. TIMELINE STAGGERED REVEAL
+  ------------------------------------------------------- */
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  const tlObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'none';
+          }, i * 120);
+          tlObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  timelineItems.forEach((item) => {
+    item.style.opacity = '0';
+    item.style.transition = 'opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)';
+    tlObserver.observe(item);
+  });
+
+  /* -------------------------------------------------------
+     14. AWARD CARD ENTRANCE
+  ------------------------------------------------------- */
+  const awardCards = document.querySelectorAll('.award-card');
+  const acObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (idx * 0.08) + 's';
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          acObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  awardCards.forEach((card) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+    acObserver.observe(card);
+  });
+
+})();
+</script>
+</body>
+</html>

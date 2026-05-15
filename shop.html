@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — BrewCraft</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{
+      --bg-darkest:#0f0b08;--bg-dark:#1b140f;--bg-mid:#2c1d14;
+      --gold:#c08b5c;--gold-light:#d4a97a;--cream:#f2e6d9;
+      --white:#fff;--text-muted:#a08070;
+      --shadow-gold:0 8px 40px rgba(192,139,92,.25);
+      --shadow-dark:0 10px 40px rgba(0,0,0,.5);
+      --radius:16px;--radius-lg:24px;
+      --transition:all .4s cubic-bezier(.25,.46,.45,.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;background:var(--bg-darkest);color:var(--cream);overflow-x:hidden}
+    h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif}
+    img{max-width:100%;display:block}
+    .grain-overlay{position:fixed;inset:0;z-index:9999;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity:.4;mix-blend-mode:overlay}
+    
+    .back-to-top{position:fixed;bottom:5.5rem;right:2rem;width:44px;height:44px;border-radius:50%;
+      background:var(--gold);color:var(--bg-darkest);border:none;display:flex;align-items:center;
+      justify-content:center;font-size:.9rem;cursor:pointer;box-shadow:var(--shadow-gold);
+      transition:var(--transition);opacity:0;visibility:hidden;z-index:1000}
+    .back-to-top.visible{opacity:1;visibility:visible}
+    .back-to-top:hover{transform:translateY(-3px)}
+
+    /* NAV */
+    .luxury-navbar{padding:1.2rem 0;transition:var(--transition);background:transparent}
+    .luxury-navbar.scrolled{background:rgba(15,11,8,.95);backdrop-filter:blur(20px);
+      padding:.8rem 0;box-shadow:0 4px 30px rgba(0,0,0,.4);
+      border-bottom:1px solid rgba(192,139,92,.1)}
+    .luxury-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+      color:var(--gold)!important;text-decoration:none;letter-spacing:.05em}
+    .nav-link{color:rgba(242,230,217,.85)!important;font-size:.83rem;font-weight:500;
+      letter-spacing:.08em;text-transform:uppercase;padding:.5rem .9rem!important;
+      position:relative;transition:color .3s ease}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+      width:0;height:1px;background:var(--gold);transition:width .3s ease}
+    .nav-link:hover,.nav-link.active{color:var(--gold)!important}
+    .nav-link:hover::after,.nav-link.active::after{width:60%}
+    .navbar-toggler{border:none;background:transparent;padding:.25rem}
+    .navbar-toggler:focus{box-shadow:none}
+    .hamburger-icon{display:flex;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger-icon span{display:block;width:24px;height:2px;background:var(--gold);
+      border-radius:2px;transition:var(--transition)}
+    .btn-luxury{background:linear-gradient(135deg,var(--gold) 0%,#a0723d 100%);
+      color:var(--bg-darkest);border:none;padding:.85rem 2.2rem;font-family:'Poppins',sans-serif;
+      font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      border-radius:50px;transition:var(--transition);box-shadow:0 4px 20px rgba(192,139,92,.4);
+      text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+    .btn-luxury:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(192,139,92,.5);
+      background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--bg-darkest)}
+    .btn-luxury-outline{background:transparent;color:var(--gold);border:1px solid rgba(192,139,92,.6);
+      padding:.75rem 1.8rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;
+      text-transform:uppercase;border-radius:50px;transition:var(--transition);text-decoration:none;
+      display:inline-flex;align-items:center}
+    .btn-luxury-outline:hover{background:rgba(192,139,92,.1);border-color:var(--gold);
+      color:var(--gold);transform:translateY(-2px)}
+
+    /* SECTION */
+    .section-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--text-muted);margin-bottom:.75rem;display:block}
+    .section-eyebrow.gold{color:var(--gold)}
+    .section-heading{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);
+      font-weight:700;line-height:1.15;margin-bottom:1.25rem}
+    .section-heading.light{color:var(--cream)}
+    .section-heading.dark{color:var(--bg-darkest)}
+    [data-aos]{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    [data-aos].aos-animate{opacity:1;transform:translateY(0)}
+    [data-aos="fade-right"]{transform:translateX(-30px)}
+    [data-aos="fade-right"].aos-animate{transform:translateX(0)}
+    [data-aos="fade-left"]{transform:translateX(30px)}
+    [data-aos="fade-left"].aos-animate{transform:translateX(0)}
+    [data-aos="zoom-in"]{transform:scale(.85)}
+    [data-aos="zoom-in"].aos-animate{transform:scale(1)}
+
+    /* ── HERO ── */
+    .shop-hero{position:relative;min-height:65vh;display:flex;align-items:center;
+      padding:120px 0 70px;overflow:hidden}
+    .shop-hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80');
+      background-size:cover;background-position:center;transform:scale(1.05)}
+    .shop-hero-overlay{position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(15,11,8,.92) 0%,rgba(27,20,15,.85) 50%,rgba(44,29,20,.7) 100%)}
+    .shop-hero-content{position:relative;z-index:2}
+    .shop-hero h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:var(--cream);line-height:1.08}
+    .shop-hero h1 em{color:var(--gold);font-style:italic}
+    .shop-hero p{color:rgba(242,230,217,.7);font-size:1rem;max-width:480px;line-height:1.75}
+    .hero-scroll-crumb{display:flex;align-items:center;gap:.5rem;font-size:.75rem;
+      color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+    .hero-scroll-crumb a{color:var(--text-muted);text-decoration:none}
+    .hero-scroll-crumb a:hover{color:var(--gold)}
+    .hero-scroll-crumb .sep{color:rgba(192,139,92,.4)}
+    .shop-hero-badges{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+    .hero-badge{background:rgba(27,20,15,.8);border:1px solid rgba(192,139,92,.2);
+      border-radius:50px;padding:.4rem 1rem;font-size:.75rem;color:var(--cream);
+      backdrop-filter:blur(10px);display:inline-flex;align-items:center;gap:.4rem}
+    .hero-badge i{color:var(--gold)}
+
+    /* ── CATEGORIES ── */
+    .categories-section{padding:70px 0;background:var(--bg-dark)}
+    .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+    .cat-card{border-radius:var(--radius-lg);overflow:hidden;position:relative;cursor:pointer;
+      height:180px;transition:var(--transition)}
+    .cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-gold)}
+    .cat-card.active-cat{box-shadow:0 0 0 2px var(--gold),var(--shadow-gold)}
+    .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .cat-card:hover img{transform:scale(1.08)}
+    .cat-overlay{position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(15,11,8,.85) 0%,rgba(15,11,8,.2) 60%,transparent 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+      padding:1rem .75rem;text-align:center}
+    .cat-icon{font-size:1.6rem;margin-bottom:.3rem}
+    .cat-name{font-size:.8rem;font-weight:600;color:var(--cream);letter-spacing:.05em}
+    .cat-count{font-size:.68rem;color:var(--text-muted);margin-top:.1rem}
+    @media(max-width:991px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:575px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* ── FEATURED BANNER ── */
+    .featured-banner{padding:70px 0;background:var(--bg-mid)}
+    .feat-banner-inner{border-radius:var(--radius-lg);overflow:hidden;position:relative;min-height:380px;
+      display:flex;align-items:center}
+    .feat-banner-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1481900012906-97b7e0c3a7ad?w=1200&q=80');
+      background-size:cover;background-position:center}
+    .feat-banner-overlay{position:absolute;inset:0;
+      background:linear-gradient(105deg,rgba(15,11,8,.9) 0%,rgba(27,20,15,.8) 40%,rgba(44,29,20,.4) 100%)}
+    .feat-banner-content{position:relative;z-index:2;padding:3rem}
+    .feat-banner-content .badge-tag{background:var(--gold);color:var(--bg-darkest);
+      padding:.3rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;display:inline-block;margin-bottom:1rem}
+    .feat-banner-content h3{font-size:clamp(1.8rem,3vw,3rem);color:var(--cream);
+      line-height:1.1;margin-bottom:1rem}
+    .feat-banner-content h3 span{color:var(--gold);font-style:italic}
+    .feat-banner-content p{color:rgba(242,230,217,.7);font-size:.9rem;max-width:440px;
+      line-height:1.7;margin-bottom:.5rem}
+    .feat-banner-rating{display:flex;align-items:center;gap:.5rem;margin:1rem 0;
+      font-size:.85rem;color:var(--gold)}
+    .feat-banner-rating span{color:var(--text-muted);font-size:.8rem}
+    .feat-price{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);
+      font-weight:700;line-height:1;margin-bottom:1.5rem}
+    .feat-price small{font-size:1rem;color:var(--text-muted);text-decoration:line-through;
+      margin-left:.5rem;font-family:'Poppins',sans-serif;font-weight:400}
+    .feat-banner-img-wrap{position:relative;z-index:2;padding:2rem;text-align:center}
+    .feat-banner-img{max-height:320px;width:auto;margin:0 auto;
+      filter:drop-shadow(0 20px 60px rgba(0,0,0,.5));
+      animation:featFloat 5s ease-in-out infinite}
+    @keyframes featFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+    /* ── FILTERS & SEARCH ── */
+    .filter-bar{padding:24px 0;background:rgba(15,11,8,.95);
+      position:sticky;top:70px;z-index:99;
+      border-bottom:1px solid rgba(192,139,92,.1);backdrop-filter:blur(20px)}
+    .search-input-wrap{position:relative}
+    .search-input{background:rgba(44,29,20,.6);border:1px solid rgba(192,139,92,.2);
+      border-radius:50px;padding:.7rem 1.2rem .7rem 2.8rem;color:var(--cream);
+      font-size:.85rem;font-family:'Poppins',sans-serif;outline:none;width:100%;
+      transition:border .3s ease}
+    .search-input:focus{border-color:var(--gold);background:rgba(44,29,20,.8)}
+    .search-input::placeholder{color:var(--text-muted)}
+    .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+      color:var(--text-muted);font-size:.9rem}
+    .filter-pills{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .filter-pill{padding:.4rem 1rem;border-radius:50px;font-size:.75rem;font-weight:500;
+      border:1px solid rgba(192,139,92,.25);color:var(--text-muted);background:transparent;
+      cursor:pointer;transition:.3s;white-space:nowrap}
+    .filter-pill:hover{border-color:var(--gold);color:var(--gold)}
+    .filter-pill.active{background:var(--gold);color:var(--bg-darkest);border-color:var(--gold)}
+    .sort-select{background:rgba(44,29,20,.6);border:1px solid rgba(192,139,92,.2);
+      border-radius:50px;padding:.65rem 1.2rem;color:var(--cream);font-size:.8rem;
+      font-family:'Poppins',sans-serif;outline:none;cursor:pointer;appearance:none;
+      -webkit-appearance:none;padding-right:2rem;
+      background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23c08b5c'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+      background-repeat:no-repeat;background-position:calc(100% - .75rem) center}
+
+    /* ── PRODUCT GRID ── */
+    .product-grid-section{padding:60px 0 100px;background:var(--bg-dark)}
+    .product-card{background:var(--bg-mid);border-radius:var(--radius-lg);overflow:hidden;
+      border:1px solid rgba(192,139,92,.1);transition:var(--transition);height:100%}
+    .product-card:hover{transform:translateY(-6px);border-color:rgba(192,139,92,.3);
+      box-shadow:var(--shadow-gold)}
+    .product-card.featured-product{border-color:rgba(192,139,92,.35);
+      box-shadow:0 8px 40px rgba(192,139,92,.15)}
+    .product-img-wrap{position:relative;overflow:hidden;height:220px}
+    .product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .product-card:hover .product-img-wrap img{transform:scale(1.08)}
+    .product-actions{position:absolute;inset:0;
+      background:rgba(15,11,8,.6);display:flex;align-items:center;justify-content:center;
+      gap:.6rem;opacity:0;transition:.3s}
+    .product-card:hover .product-actions{opacity:1}
+    .product-action-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;
+      justify-content:center;font-size:.9rem;cursor:pointer;backdrop-filter:blur(10px);
+      transition:.3s;text-decoration:none}
+    .product-action-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--bg-darkest)}
+    .product-badge{position:absolute;top:10px;left:10px;padding:.2rem .65rem;
+      border-radius:50px;font-size:.65rem;font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;backdrop-filter:blur(6px)}
+    .badge-new{background:rgba(76,175,87,.9);color:#fff}
+    .badge-sale{background:rgba(220,53,69,.9);color:#fff}
+    .badge-hot{background:rgba(192,139,92,.9);color:var(--bg-darkest)}
+    .badge-ltd{background:rgba(108,59,255,.9);color:#fff}
+    .product-wishlist{position:absolute;top:10px;right:10px;width:32px;height:32px;
+      border-radius:50%;background:rgba(15,11,8,.7);border:1px solid rgba(192,139,92,.2);
+      color:var(--text-muted);display:flex;align-items:center;justify-content:center;
+      font-size:.8rem;cursor:pointer;transition:.3s;backdrop-filter:blur(6px)}
+    .product-wishlist:hover{background:rgba(220,53,69,.2);color:#e05252;border-color:#e05252}
+    .product-wishlist.wishlisted{color:#e05252;border-color:#e05252;background:rgba(220,53,69,.15)}
+    .product-body{padding:1.2rem}
+    .product-category{font-size:.68rem;color:var(--gold);letter-spacing:.12em;
+      text-transform:uppercase;font-weight:600;margin-bottom:.4rem}
+    .product-body h6{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);
+      margin-bottom:.3rem;line-height:1.3}
+    .product-body p{font-size:.78rem;color:var(--text-muted);margin:0 0 .5rem;line-height:1.5}
+    .product-rating{display:flex;align-items:center;gap:.3rem;margin-bottom:.6rem}
+    .product-rating i{color:var(--gold);font-size:.72rem}
+    .product-rating span{font-size:.72rem;color:var(--text-muted)}
+    .product-footer{display:flex;justify-content:space-between;align-items:center;
+      margin-top:.8rem;padding-top:.75rem;border-top:1px solid rgba(192,139,92,.1)}
+    .product-price{font-size:1.1rem;font-weight:700;color:var(--gold);
+      font-family:'Playfair Display',serif}
+    .product-price del{font-size:.8rem;color:var(--text-muted);font-family:'Poppins',sans-serif;
+      font-weight:400;margin-left:.3rem}
+    .add-cart-icon{width:36px;height:36px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#a0723d);border:none;
+      color:var(--bg-darkest);font-size:1.1rem;display:flex;align-items:center;
+      justify-content:center;cursor:pointer;transition:var(--transition);font-weight:700}
+    .add-cart-icon:hover{transform:scale(1.1);box-shadow:0 4px 15px rgba(192,139,92,.5)}
+
+    /* LOAD MORE */
+    .load-more-wrap{text-align:center;margin-top:3rem}
+    .results-count{text-align:center;margin-bottom:1.5rem;font-size:.85rem;color:var(--text-muted)}
+    .results-count span{color:var(--gold);font-weight:600}
+
+    /* ── COMBO OFFERS ── */
+    .combo-section{padding:90px 0;background:var(--bg-darkest)}
+    .combo-card{border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-mid);
+      border:1px solid rgba(192,139,92,.15);transition:var(--transition);height:100%;
+      display:flex;flex-direction:column}
+    .combo-card:hover{transform:translateY(-6px);border-color:rgba(192,139,92,.35);
+      box-shadow:var(--shadow-gold)}
+    .combo-card.featured-combo{border-color:rgba(192,139,92,.4);
+      box-shadow:0 8px 40px rgba(192,139,92,.2)}
+    .combo-img{position:relative;height:200px;overflow:hidden}
+    .combo-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .combo-card:hover .combo-img img{transform:scale(1.06)}
+    .combo-savings{position:absolute;top:1rem;right:1rem;background:rgba(220,53,69,.9);
+      color:#fff;padding:.3rem .7rem;border-radius:50px;font-size:.7rem;font-weight:700}
+    .combo-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+    .combo-body h5{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;
+      margin-bottom:.5rem}
+    .combo-body p{font-size:.82rem;color:var(--text-muted);line-height:1.6;flex:1}
+    .combo-includes-list{margin:1rem 0;padding:0;list-style:none;
+      display:flex;flex-direction:column;gap:.3rem}
+    .combo-includes-list li{font-size:.78rem;color:rgba(242,230,217,.7);
+      display:flex;align-items:center;gap:.4rem}
+    .combo-includes-list li i{color:var(--gold);font-size:.7rem}
+    .combo-footer{display:flex;justify-content:space-between;align-items:center;
+      padding-top:1rem;border-top:1px solid rgba(192,139,92,.1)}
+    .combo-price{font-family:'Playfair Display',serif;font-size:1.3rem;
+      color:var(--gold);font-weight:700}
+    .combo-price del{font-size:.85rem;color:var(--text-muted);font-family:'Poppins',sans-serif;
+      font-weight:400;margin-left:.3rem}
+
+    /* ── TRENDING CAROUSEL ── */
+    .trending-section{padding:90px 0;background:var(--bg-mid)}
+    .trending-track{display:flex;gap:1.5rem;overflow-x:auto;
+      scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem}
+    .trending-track::-webkit-scrollbar{display:none}
+    .trending-item{min-width:220px;scroll-snap-align:start;
+      background:rgba(15,11,8,.8);border:1px solid rgba(192,139,92,.1);
+      border-radius:var(--radius);overflow:hidden;flex-shrink:0;transition:var(--transition)}
+    .trending-item:hover{border-color:rgba(192,139,92,.3);transform:translateY(-4px)}
+    .trending-item img{width:100%;height:160px;object-fit:cover}
+    .trending-body{padding:1rem}
+    .trending-body h6{font-family:'Playfair Display',serif;color:var(--cream);
+      font-size:.95rem;margin-bottom:.2rem}
+    .trending-body .price{font-size:1rem;color:var(--gold);font-weight:700}
+    .trending-rating{font-size:.72rem;color:var(--gold);margin-bottom:.3rem}
+    .trending-controls{display:flex;gap:.75rem;margin-top:1.5rem}
+    .trend-btn{width:44px;height:44px;border-radius:50%;background:rgba(44,29,20,.8);
+      border:1px solid rgba(192,139,92,.3);color:var(--gold);display:flex;align-items:center;
+      justify-content:center;cursor:pointer;transition:.3s}
+    .trend-btn:hover{background:var(--gold);color:var(--bg-darkest)}
+
+    /* ── CART SIDEBAR ── */
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;
+      opacity:0;visibility:hidden;transition:.3s}
+    .cart-overlay.open{opacity:1;visibility:visible}
+    .cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:90vw;
+      background:var(--bg-darkest);border-left:1px solid rgba(192,139,92,.15);
+      z-index:2001;transform:translateX(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94);
+      display:flex;flex-direction:column}
+    .cart-sidebar.open{transform:translateX(0)}
+    .cart-header{padding:1.5rem;border-bottom:1px solid rgba(192,139,92,.1);
+      display:flex;align-items:center;justify-content:space-between}
+    .cart-header h5{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.2rem;
+      margin:0;display:flex;align-items:center;gap:.5rem}
+    .cart-count-badge{background:var(--gold);color:var(--bg-darkest);width:22px;height:22px;
+      border-radius:50%;font-size:.72rem;font-weight:700;display:flex;align-items:center;
+      justify-content:center}
+    .cart-close-btn{background:transparent;border:none;color:var(--text-muted);
+      font-size:1.2rem;cursor:pointer;transition:.3s}
+    .cart-close-btn:hover{color:var(--cream)}
+    .cart-body{flex:1;overflow-y:auto;padding:1.5rem;
+      scrollbar-width:thin;scrollbar-color:rgba(192,139,92,.2) transparent}
+    .cart-empty{text-align:center;padding:3rem 1rem}
+    .cart-empty-icon{font-size:3rem;margin-bottom:1rem;opacity:.5}
+    .cart-empty p{color:var(--text-muted);font-size:.9rem}
+    .cart-item{display:flex;gap:1rem;padding:1rem 0;
+      border-bottom:1px solid rgba(192,139,92,.1)}
+    .cart-item-img{width:70px;height:70px;border-radius:12px;object-fit:cover;flex-shrink:0}
+    .cart-item-info{flex:1}
+    .cart-item-name{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--cream);
+      margin-bottom:.2rem}
+    .cart-item-price{font-size:.85rem;color:var(--gold);font-weight:600}
+    .cart-qty{display:flex;align-items:center;gap:.5rem;margin-top:.4rem}
+    .qty-btn{width:26px;height:26px;border-radius:50%;background:rgba(44,29,20,.8);
+      border:1px solid rgba(192,139,92,.2);color:var(--gold);font-size:.8rem;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s}
+    .qty-btn:hover{background:var(--gold);color:var(--bg-darkest)}
+    .qty-num{font-size:.85rem;color:var(--cream);min-width:20px;text-align:center}
+    .cart-item-remove{background:transparent;border:none;color:var(--text-muted);
+      font-size:.8rem;cursor:pointer;padding:0;transition:.3s;margin-left:auto;align-self:flex-start}
+    .cart-item-remove:hover{color:#e05252}
+    .cart-footer{padding:1.5rem;border-top:1px solid rgba(192,139,92,.15)}
+    .cart-subtotal{display:flex;justify-content:space-between;margin-bottom:.5rem;
+      font-size:.9rem;color:var(--text-muted)}
+    .cart-subtotal strong{color:var(--cream)}
+    .cart-total{display:flex;justify-content:space-between;font-size:1.1rem;
+      margin-bottom:1.5rem}
+    .cart-total span{color:var(--cream);font-family:'Playfair Display',serif;font-weight:700}
+    .cart-total strong{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem}
+    .cart-btn-float{position:fixed;bottom:10rem;right:2rem;width:54px;height:54px;
+      border-radius:50%;background:linear-gradient(135deg,var(--gold),#a0723d);
+      color:var(--bg-darkest);border:none;display:flex;align-items:center;
+      justify-content:center;font-size:1.3rem;cursor:pointer;z-index:990;
+      box-shadow:0 4px 20px rgba(192,139,92,.4);transition:var(--transition)}
+    .cart-btn-float:hover{transform:scale(1.1)}
+    .cart-btn-float .cart-btn-count{position:absolute;top:-4px;right:-4px;width:20px;height:20px;
+      background:#e05252;border-radius:50%;font-size:.65rem;font-weight:700;color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid var(--bg-darkest)}
+
+    /* ── QUICK VIEW MODAL ── */
+    .qv-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;
+      justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:.3s}
+    .qv-modal.open{opacity:1;visibility:visible}
+    .qv-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+    .qv-inner{position:relative;z-index:1;background:var(--bg-dark);border-radius:var(--radius-lg);
+      max-width:900px;width:100%;max-height:90vh;overflow-y:auto;
+      border:1px solid rgba(192,139,92,.2);box-shadow:var(--shadow-dark)}
+    .qv-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;
+      background:rgba(44,29,20,.8);border:none;color:var(--text-muted);font-size:1rem;
+      cursor:pointer;transition:.3s;z-index:2;display:flex;align-items:center;justify-content:center}
+    .qv-close:hover{color:var(--cream);background:var(--bg-mid)}
+    .qv-img{height:350px;overflow:hidden;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .qv-img img{width:100%;height:100%;object-fit:cover}
+    .qv-body{padding:2rem}
+    .qv-category{font-size:.72rem;color:var(--gold);letter-spacing:.12em;
+      text-transform:uppercase;font-weight:600;display:block;margin-bottom:.4rem}
+    .qv-title{font-size:1.8rem;color:var(--cream);margin-bottom:.75rem}
+    .qv-rating{display:flex;align-items:center;gap:.4rem;margin-bottom:1rem}
+    .qv-rating i{color:var(--gold);font-size:.85rem}
+    .qv-rating span{font-size:.8rem;color:var(--text-muted)}
+    .qv-price{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);
+      font-weight:700;margin-bottom:1rem}
+    .qv-desc{font-size:.88rem;color:rgba(242,230,217,.7);line-height:1.75;margin-bottom:1.5rem}
+    .qv-nutrition{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+    .qv-nut-item{background:rgba(44,29,20,.6);border:1px solid rgba(192,139,92,.1);
+      border-radius:12px;padding:.75rem;text-align:center}
+    .qv-nut-val{font-size:1.1rem;font-weight:700;color:var(--gold);display:block}
+    .qv-nut-label{font-size:.65rem;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
+    .qv-qty-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+    .qv-qty{display:flex;align-items:center;gap:.75rem;background:rgba(44,29,20,.6);
+      border:1px solid rgba(192,139,92,.2);border-radius:50px;padding:.4rem 1rem}
+    .qv-qty-btn{background:transparent;border:none;color:var(--gold);font-size:1.1rem;
+      cursor:pointer;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+    .qv-qty-num{font-size:.9rem;color:var(--cream);min-width:24px;text-align:center}
+
+    /* ── REVIEWS ── */
+    .reviews-section{padding:90px 0;background:var(--bg-dark)}
+    .review-card{background:rgba(44,29,20,.6);border:1px solid rgba(192,139,92,.1);
+      border-radius:var(--radius-lg);padding:1.5rem;height:100%;transition:var(--transition)}
+    .review-card:hover{border-color:rgba(192,139,92,.25);transform:translateY(-4px)}
+    .review-stars{color:var(--gold);font-size:.8rem;margin-bottom:.75rem}
+    .review-text{font-size:.85rem;color:rgba(242,230,217,.75);line-height:1.7;
+      font-style:italic;margin-bottom:1rem}
+    .review-author{display:flex;align-items:center;gap:.75rem}
+    .review-author img{width:40px;height:40px;border-radius:50%;object-fit:cover;
+      border:2px solid rgba(192,139,92,.2)}
+    .review-author strong{display:block;font-size:.85rem;color:var(--cream);
+      font-family:'Playfair Display',serif}
+    .review-author span{font-size:.72rem;color:var(--text-muted)}
+    .review-verified{font-size:.65rem;color:#4caf87;display:flex;align-items:center;gap:.2rem}
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section{padding:90px 0;background:var(--cream)}
+    .newsletter-inner{background:#fff;border-radius:var(--radius-lg);padding:3rem;
+      box-shadow:0 10px 50px rgba(0,0,0,.08);text-align:center}
+    .newsletter-inner h3{font-family:'Playfair Display',serif;color:var(--bg-darkest);
+      font-size:2rem;margin-bottom:.75rem}
+    .newsletter-inner p{color:#6b4f3a;font-size:.9rem;max-width:450px;margin:0 auto 2rem}
+    .newsletter-form{display:flex;max-width:480px;margin:0 auto;
+      border:1px solid rgba(192,139,92,.25);border-radius:50px;overflow:hidden;
+      background:#faf6f2}
+    .newsletter-form input{flex:1;background:transparent;border:none;
+      padding:.85rem 1.4rem;font-size:.88rem;color:var(--bg-darkest);outline:none}
+    .newsletter-form input::placeholder{color:#a08070}
+    .newsletter-form button{background:linear-gradient(135deg,var(--gold),#a0723d);
+      color:var(--bg-darkest);border:none;padding:.85rem 1.8rem;font-size:.8rem;
+      font-weight:600;cursor:pointer;transition:.3s;white-space:nowrap;
+      letter-spacing:.08em;text-transform:uppercase}
+    .newsletter-form button:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold))}
+    .newsletter-perks{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.5rem}
+    .nl-perk{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:#8a6a58}
+    .nl-perk i{color:var(--gold)}
+
+    /* ── GALLERY ── */
+    .gallery-section{padding:90px 0;background:var(--bg-darkest)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);
+      grid-template-rows:auto auto;gap:12px}
+    .gallery-item{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer}
+    .gallery-item.gi-tall{grid-row:span 2}
+    .gallery-item.gi-wide{grid-column:span 2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;
+      min-height:150px}
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-overlay{position:absolute;inset:0;background:rgba(15,11,8,.5);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:.3s;font-size:1.5rem;color:var(--gold)}
+    .gallery-item:hover .gallery-overlay{opacity:1}
+
+    /* ── WA CTA ── */
+    .wa-cta-section{padding:80px 0;background:var(--bg-darkest);position:relative;overflow:hidden}
+    .wa-cta-section::before{content:'';position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);width:600px;height:600px;
+      background:radial-gradient(circle,rgba(192,139,92,.06) 0%,transparent 70%);
+      border-radius:50%;pointer-events:none}
+    .wa-cta-inner{background:linear-gradient(135deg,rgba(44,29,20,.9),rgba(27,20,15,.95));
+      border:1px solid rgba(192,139,92,.2);border-radius:var(--radius-lg);
+      padding:3rem;text-align:center}
+    .wa-cta-inner h3{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);
+      color:var(--cream);margin-bottom:1rem}
+    .wa-cta-inner p{color:rgba(242,230,217,.65);font-size:.9rem;max-width:450px;
+      margin:0 auto 2rem}
+    .btn-whatsapp{background:#25d366;color:#fff;border:none;padding:.9rem 2.5rem;
+      border-radius:50px;font-size:.85rem;font-weight:700;display:inline-flex;
+      align-items:center;gap:.75rem;text-decoration:none;
+      box-shadow:0 4px 20px rgba(37,211,102,.4);transition:var(--transition);
+      letter-spacing:.05em;text-transform:uppercase}
+    .btn-whatsapp:hover{transform:translateY(-2px);
+      box-shadow:0 8px 30px rgba(37,211,102,.5);color:#fff;background:#1ebe5d}
+
+    /* FOOTER */
+    .luxury-footer{background:var(--bg-darkest);border-top:1px solid rgba(192,139,92,.1)}
+    .footer-top{padding:80px 0 50px}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;
+      color:var(--gold);text-decoration:none;display:inline-block;margin-bottom:1rem}
+    .footer-about{font-size:.85rem;color:var(--text-muted);line-height:1.7;
+      max-width:300px;margin-bottom:1.5rem}
+    .footer-socials{display:flex;gap:.75rem}
+    .footer-socials a{width:40px;height:40px;border-radius:50%;
+      background:rgba(44,29,20,.8);border:1px solid rgba(192,139,92,.2);color:var(--gold);
+      display:flex;align-items:center;justify-content:center;font-size:.9rem;
+      text-decoration:none;transition:var(--transition)}
+    .footer-socials a:hover{background:var(--gold);color:var(--bg-darkest);transform:translateY(-2px)}
+    .footer-heading{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);
+      margin-bottom:1.25rem;font-weight:600}
+    .footer-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem}
+    .footer-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;transition:.3s}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-newsletter{display:flex;border:1px solid rgba(192,139,92,.25);border-radius:50px;
+      overflow:hidden;background:rgba(27,20,15,.8)}
+    .footer-newsletter input{flex:1;background:transparent;border:none;
+      padding:.75rem 1.2rem;color:var(--cream);font-size:.85rem;outline:none}
+    .footer-newsletter input::placeholder{color:var(--text-muted)}
+    .footer-newsletter button{background:var(--gold);color:var(--bg-darkest);border:none;
+      padding:.75rem 1.5rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;white-space:nowrap}
+    .footer-newsletter button:hover{background:var(--gold-light)}
+    .footer-contact p{font-size:.82rem;color:var(--text-muted);margin-bottom:.5rem;
+      display:flex;align-items:flex-start;gap:.5rem}
+    .footer-contact i{color:var(--gold);margin-top:.15rem}
+    .footer-bottom{border-top:1px solid rgba(192,139,92,.08);padding:1.5rem 0}
+    .footer-bottom p{font-size:.8rem;color:var(--text-muted);margin:0}
+
+    /* TOAST */
+    .bc-toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(20px);
+      background:var(--gold);color:var(--bg-darkest);padding:.75rem 2rem;border-radius:50px;
+      font-size:.85rem;font-weight:600;z-index:9000;opacity:0;transition:.3s;pointer-events:none;
+      white-space:nowrap}
+    .bc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media(max-width:991px){.shop-hero h1{font-size:clamp(2rem,5vw,3.5rem)}}
+    @media(max-width:575px){.gallery-grid{grid-template-columns:1fr 1fr}
+      .gallery-item.gi-tall{grid-row:span 1}.gallery-item.gi-wide{grid-column:span 2}
+      .qv-nutrition{grid-template-columns:repeat(2,1fr)}}
+
+
+.back-to-top{
+    position: fixed;
+    bottom: 100px;
+    right: 32px;
+    width: 52px;
+    height: 52px;
+    border:none;
+    border-radius:50%;
+    background:#c08b5c;
+    color:#0f0b08;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+    z-index:998;
+    box-shadow:0 10px 30px rgba(192,139,92,0.3);
+}
+
+.cart-btn-float{
+    position: fixed;
+    bottom: 175px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border:none;
+    border-radius:50%;
+    background:#c08b5c;
+    color:#0f0b08;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    cursor:pointer;
+    z-index:997;
+    box-shadow:0 10px 30px rgba(192,139,92,0.35);
+}
+  </style>
+</head>
+<body>
+
+<div class="grain-overlay"></div>
+
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+<div class="bc-toast" id="bcToast"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h5>
+      <i class="bi bi-bag-fill"></i> My Cart
+      <span class="cart-count-badge" id="cartCountBadge">0</span>
+    </h5>
+    <button class="cart-close-btn" onclick="toggleCart()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty.<br />Add some premium coffee products!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">$0.00</strong>
+    </div>
+    <div class="cart-subtotal">
+      <span>Shipping</span>
+      <strong>Free</strong>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button class="btn btn-luxury w-100" onclick="checkout()">
+      Checkout <i class="bi bi-arrow-right ms-2"></i>
+    </button>
+    <button class="btn-luxury-outline w-100 mt-2" onclick="toggleCart()" style="justify-content:center">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- FLOAT CART BUTTON -->
+<button class="cart-btn-float" onclick="toggleCart()">
+  <i class="bi bi-bag-fill"></i>
+  <span class="cart-btn-count" id="floatCartCount">0</span>
+</button>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-modal" id="qvModal">
+  <div class="qv-backdrop" onclick="closeQV()"></div>
+  <div class="qv-inner">
+    <button class="qv-close" onclick="closeQV()"><i class="bi bi-x-lg"></i></button>
+    <div class="qv-img"><img src="" alt="" id="qvImg" /></div>
+    <div class="qv-body">
+      <span class="qv-category" id="qvCategory"></span>
+      <h3 class="qv-title" id="qvTitle"></h3>
+      <div class="qv-rating">
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        <span id="qvRating"></span>
+      </div>
+      <div class="qv-price" id="qvPrice"></div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <div class="qv-nutrition" id="qvNutrition"></div>
+      <div class="qv-qty-row">
+        <div class="qv-qty">
+          <button class="qv-qty-btn" onclick="changeQVQty(-1)"><i class="bi bi-dash"></i></button>
+          <span class="qv-qty-num" id="qvQtyNum">1</span>
+          <button class="qv-qty-btn" onclick="changeQVQty(1)"><i class="bi bi-plus"></i></button>
+        </div>
+        <button class="btn btn-luxury" style="flex:1" onclick="addQVToCart()">
+          Add to Cart <i class="bi bi-bag-plus ms-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top luxury-navbar" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand luxury-logo" href="index.html">☕ BrewCraft</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="hamburger-icon"><span></span><span></span><span></span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservation.html">Reservations</a></li>
+        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3"><a class="btn btn-luxury-outline" href="reservation.html">Book a Table</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="shop-hero">
+  <div class="shop-hero-bg"></div>
+  <div class="shop-hero-overlay"></div>
+  <div class="container shop-hero-content">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="hero-scroll-crumb">
+          <a href="index.html">Home</a>
+          <span class="sep">›</span>
+          <span>Shop</span>
+        </div>
+        <p class="section-eyebrow gold">BrewCraft Store</p>
+        <h1>Brew Coffee<br /><em>Like a Pro</em></h1>
+        <p class="mt-3">Premium beans, professional tools, artisan mugs and everything you need to recreate the BrewCraft experience at home.</p>
+        <div class="shop-hero-badges mt-3">
+          <span class="hero-badge"><i class="bi bi-truck"></i> Free Shipping Over $50</span>
+          <span class="hero-badge"><i class="bi bi-arrow-counterclockwise"></i> 30-Day Returns</span>
+          <span class="hero-badge"><i class="bi bi-shield-check"></i> Authentic Products</span>
+          <span class="hero-badge"><i class="bi bi-award"></i> Award-Winning Beans</span>
+        </div>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="#product-grid" class="btn btn-luxury">Shop Now <i class="bi bi-arrow-down ms-2"></i></a>
+          <a href="#combos" class="btn btn-luxury-outline">View Combos</a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80" alt="Premium Coffee Products"
+          style="border-radius:var(--radius-lg);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:featFloat 5s ease-in-out infinite" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <p class="section-eyebrow gold">Browse by Category</p>
+      <h2 class="section-heading light">What Are You<br />Looking For?</h2>
+    </div>
+    <div class="cat-grid" data-aos="fade-up">
+      <div class="cat-card active-cat" onclick="filterCat('beans',this)">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80" alt="Beans" loading="lazy" />
+        <div class="cat-overlay">
+          <span class="cat-icon">🫘</span>
+          <div class="cat-name">Coffee Beans</div>
+          <div class="cat-count">12 products</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterCat('mugs',this)">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Mugs" loading="lazy" />
+        <div class="cat-overlay">
+          <span class="cat-icon">☕</span>
+          <div class="cat-name">Mugs & Cups</div>
+          <div class="cat-count">8 products</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterCat('tools',this)">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Tools" loading="lazy" />
+        <div class="cat-overlay">
+          <span class="cat-icon">⚙️</span>
+          <div class="cat-name">Brewing Tools</div>
+          <div class="cat-count">15 products</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterCat('machines',this)">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80" alt="Machines" loading="lazy" />
+        <div class="cat-overlay">
+          <span class="cat-icon">🔧</span>
+          <div class="cat-name">Machines</div>
+          <div class="cat-count">6 products</div>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterCat('accessories',this)">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80" alt="Accessories" loading="lazy" />
+        <div class="cat-overlay">
+          <span class="cat-icon">🎁</span>
+          <div class="cat-name">Accessories</div>
+          <div class="cat-count">10 products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<section class="featured-banner" id="featured">
+  <div class="container">
+    <div class="feat-banner-inner">
+      <div class="feat-banner-bg"></div>
+      <div class="feat-banner-overlay"></div>
+      <div class="row w-100">
+        <div class="col-lg-6 col-md-7 feat-banner-content" data-aos="fade-right">
+          <span class="badge-tag">🏆 Editor's Choice 2024</span>
+          <h3>Ethiopian Yirgacheffe<br /><span>Single Origin Beans</span></h3>
+          <p>Direct-trade, hand-harvested from 2,200m altitude. Notes of jasmine, bergamot, and dark chocolate in every cup.</p>
+          <div class="feat-banner-rating">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <span>5.0 (342 reviews)</span>
+          </div>
+          <div class="feat-price">$24.99 <small>$34.99</small></div>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn btn-luxury" onclick="addToCart('Ethiopian Yirgacheffe Beans','$24.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=80&q=80')">
+              Add to Cart <i class="bi bi-bag-plus ms-2"></i>
+            </button>
+            <button class="btn btn-luxury-outline" onclick="openQV('Ethiopian Yirgacheffe','Coffee Beans','$24.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80','5.0 (342 reviews)','The finest single-origin beans from Yirgacheffe. Notes of jasmine, bergamot, citrus, and dark chocolate. Direct-trade partnership with local farmers.')">
+              Quick View
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-5 feat-banner-img-wrap d-none d-md-block" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=80" alt="Featured Product" class="feat-banner-img" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <div class="container">
+    <div class="row align-items-center gy-2">
+      <div class="col-lg-4 col-md-5">
+        <div class="search-input-wrap">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search products..." id="productSearch" oninput="searchProducts()" />
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-5">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterProducts('all',this)">All</button>
+          <button class="filter-pill" onclick="filterProducts('beans',this)">Beans</button>
+          <button class="filter-pill" onclick="filterProducts('mugs',this)">Mugs</button>
+          <button class="filter-pill" onclick="filterProducts('tools',this)">Tools</button>
+          <button class="filter-pill" onclick="filterProducts('machines',this)">Machines</button>
+          <button class="filter-pill" onclick="filterProducts('accessories',this)">Accessories</button>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-2">
+        <select class="sort-select w-100" onchange="sortProducts(this.value)">
+          <option value="default">Sort by</option>
+          <option value="price-asc">Price: Low–High</option>
+          <option value="price-desc">Price: High–Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="new">Newest</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT GRID -->
+<section class="product-grid-section" id="product-grid">
+  <div class="container">
+    <p class="results-count">Showing <span id="resultCount">8</span> products</p>
+    <div class="row g-4" id="shopGrid">
+
+      <!-- BEANS -->
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="beans" data-price="24.99" data-rating="5.0" data-aos="fade-up" data-aos-delay="50">
+        <div class="product-card featured-product">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&q=80" alt="Ethiopian Beans" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('Ethiopian Yirgacheffe','Coffee Beans','$24.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80','5.0 (342 reviews)','The finest single-origin beans from Yirgacheffe. Notes of jasmine, bergamot and dark chocolate.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('Ethiopian Yirgacheffe','$24.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-hot">Best Seller</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee Beans</div>
+            <h6>Ethiopian Yirgacheffe</h6>
+            <p>250g · Light Roast · Notes of jasmine & bergamot</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>5.0 (342)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$24.99 <del>$34.99</del></span>
+              <button class="add-cart-icon" onclick="addToCart('Ethiopian Yirgacheffe','$24.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="beans" data-price="19.99" data-rating="4.8" data-aos="fade-up" data-aos-delay="100">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Colombian Beans" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('Colombian Huila','Coffee Beans','$19.99','https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=80','4.8 (218 reviews)','Rich, full-bodied Colombian beans with notes of caramel, red apple, and toasted walnut.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('Colombian Huila','$19.99','https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee Beans</div>
+            <h6>Colombian Huila Reserve</h6>
+            <p>500g · Medium Roast · Caramel & red apple notes</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>4.8 (218)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$19.99</span>
+              <button class="add-cart-icon" onclick="addToCart('Colombian Huila','$19.99','https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MUGS -->
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="mugs" data-price="34.99" data-rating="4.9" data-aos="fade-up" data-aos-delay="150">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="BrewCraft Mug" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('BrewCraft Signature Mug','Mugs & Cups','$34.99','https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=900&q=80','4.9 (156 reviews)','Hand-crafted stoneware mug with the BrewCraft logo. Double-wall insulated. Keeps your coffee hot for 4 hours.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('BrewCraft Signature Mug','$34.99','https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-hot">Fan Fave</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Mugs & Cups</div>
+            <h6>BrewCraft Signature Mug</h6>
+            <p>340ml · Hand-crafted stoneware · Double-wall</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>4.9 (156)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$34.99</span>
+              <button class="add-cart-icon" onclick="addToCart('BrewCraft Signature Mug','$34.99','https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="tools" data-price="49.99" data-rating="4.7" data-aos="fade-up" data-aos-delay="200">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Pour Over Kit" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('Pour Over Starter Kit','Brewing Tools','$49.99','https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80','4.7 (89 reviews)','Complete pour-over kit including ceramic dripper, glass carafe, precision gooseneck kettle, and digital scale.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('Pour Over Starter Kit','$49.99','https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-ltd">Limited</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Brewing Tools</div>
+            <h6>Pour Over Starter Kit</h6>
+            <p>Ceramic dripper · Glass carafe · Gooseneck kettle</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>4.7 (89)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$49.99</span>
+              <button class="add-cart-icon" onclick="addToCart('Pour Over Kit','$49.99','https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="beans" data-price="29.99" data-rating="4.9" data-aos="fade-up" data-aos-delay="250">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=80" alt="Brazil Santos" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('Brazil Santos Dark','Coffee Beans','$29.99','https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900&q=80','4.9 (178 reviews)','Brazilian Santos dark roast — bold, chocolatey, with a smooth nutty finish. Perfect for espresso.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('Brazil Santos Dark','$29.99','https://images.unsplash.com/photo-1511920170033-f8396924c348?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-sale">Sale</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee Beans</div>
+            <h6>Brazil Santos Dark Roast</h6>
+            <p>500g · Dark Roast · Chocolate & nut notes</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>4.9 (178)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$29.99 <del>$39.99</del></span>
+              <button class="add-cart-icon" onclick="addToCart('Brazil Santos Dark','$29.99','https://images.unsplash.com/photo-1511920170033-f8396924c348?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="mugs" data-price="44.99" data-rating="4.8" data-aos="fade-up" data-aos-delay="300">
+        <div class="product-card featured-product">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Travel Mug" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('BrewCraft Travel Mug','Mugs & Cups','$44.99','https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=80','4.8 (203 reviews)','Premium vacuum-insulated travel mug. Keeps coffee hot 12 hours, cold 24 hours. Leak-proof lid.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('BrewCraft Travel Mug','$44.99','https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Mugs & Cups</div>
+            <h6>BrewCraft Travel Mug</h6>
+            <p>450ml · Vacuum-insulated · 12hr hot · Leak-proof</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>4.8 (203)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$44.99</span>
+              <button class="add-cart-icon" onclick="addToCart('BrewCraft Travel Mug','$44.99','https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="machines" data-price="199.99" data-rating="4.9" data-aos="fade-up" data-aos-delay="350">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=500&q=80" alt="Espresso Machine" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('BC Pro Espresso Machine','Machines','$199.99','https://images.unsplash.com/photo-1498804103079-a6351b050096?w=900&q=80','4.9 (67 reviews)','15-bar professional espresso machine with steam wand, programmable settings, and built-in grinder. The barista experience at home.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('BC Pro Espresso Machine','$199.99','https://images.unsplash.com/photo-1498804103079-a6351b050096?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-ltd">Premium</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Machines</div>
+            <h6>BC Pro Espresso Machine</h6>
+            <p>15-bar · Steam wand · Built-in grinder · Programmable</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>4.9 (67)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$199.99</span>
+              <button class="add-cart-icon" onclick="addToCart('BC Pro Espresso Machine','$199.99','https://images.unsplash.com/photo-1498804103079-a6351b050096?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 shop-item" data-cat="accessories" data-price="18.99" data-rating="4.6" data-aos="fade-up" data-aos-delay="400">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=80" alt="Accessories" loading="lazy" />
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="openQV('Barista Accessory Set','Accessories','$18.99','https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=80','4.6 (112 reviews)','Essential barista set: tamper, milk frother, knock box, cleaning brush. Compact and elegant.')" title="Quick View"><i class="bi bi-eye"></i></button>
+              <button class="product-action-btn" onclick="addToCart('Barista Accessory Set','$18.99','https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=80&q=80')" title="Add to Cart"><i class="bi bi-bag-plus"></i></button>
+            </div>
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Accessories</div>
+            <h6>Barista Accessory Set</h6>
+            <p>5-piece set · Tamper · Frother · Knock box</p>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>4.6 (112)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$18.99</span>
+              <button class="add-cart-icon" onclick="addToCart('Barista Accessory Set','$18.99','https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=80&q=80')"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn btn-luxury-outline" onclick="showToast('✓ More products loading...')">
+        Load More Products <i class="bi bi-arrow-down ms-2"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO OFFERS -->
+<section class="combo-section" id="combos">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Bundle & Save</p>
+      <h2 class="section-heading light">Premium Combo<br />Offers</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="combo-card">
+          <div class="combo-img">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="Starter Combo" loading="lazy" />
+            <span class="combo-savings">Save 22%</span>
+          </div>
+          <div class="combo-body">
+            <h5>The Home Brewer Starter</h5>
+            <p>Everything you need to start your premium home coffee journey.</p>
+            <ul class="combo-includes-list">
+              <li><i class="bi bi-check-circle-fill"></i> 250g Ethiopian Yirgacheffe Beans</li>
+              <li><i class="bi bi-check-circle-fill"></i> BrewCraft Signature Mug</li>
+              <li><i class="bi bi-check-circle-fill"></i> Barista Accessory Set</li>
+              <li><i class="bi bi-check-circle-fill"></i> Brew guide booklet</li>
+            </ul>
+            <div class="combo-footer">
+              <span class="combo-price">$59.99 <del>$77.97</del></span>
+              <button class="btn btn-luxury" onclick="addToCart('Home Brewer Starter Combo','$59.99','https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=80&q=80')">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="combo-card featured-combo">
+          <div class="combo-img">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Pro Combo" loading="lazy" />
+            <span class="combo-savings">Save 31%</span>
+          </div>
+          <div class="combo-body">
+            <h5>The Barista Pro Bundle</h5>
+            <p>Level up your home setup with the full professional kit.</p>
+            <ul class="combo-includes-list">
+              <li><i class="bi bi-check-circle-fill"></i> 500g Ethiopian & Colombian Blend</li>
+              <li><i class="bi bi-check-circle-fill"></i> Pour Over Starter Kit</li>
+              <li><i class="bi bi-check-circle-fill"></i> BrewCraft Travel Mug</li>
+              <li><i class="bi bi-check-circle-fill"></i> Digital scale + thermometer</li>
+              <li><i class="bi bi-check-circle-fill"></i> Tasting notes journal</li>
+            </ul>
+            <div class="combo-footer">
+              <span class="combo-price">$99.99 <del>$144.97</del></span>
+              <button class="btn btn-luxury" onclick="addToCart('Barista Pro Bundle','$99.99','https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=80&q=80')">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="combo-card">
+          <div class="combo-img">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Gift Combo" loading="lazy" />
+            <span class="combo-savings">Save 18%</span>
+          </div>
+          <div class="combo-body">
+            <h5>The Premium Gift Box</h5>
+            <p>The perfect luxury coffee gift for any coffee lover in your life.</p>
+            <ul class="combo-includes-list">
+              <li><i class="bi bi-check-circle-fill"></i> 3 × 100g single-origin beans</li>
+              <li><i class="bi bi-check-circle-fill"></i> BrewCraft Signature Mug (2 pack)</li>
+              <li><i class="bi bi-check-circle-fill"></i> Premium gift packaging</li>
+              <li><i class="bi bi-check-circle-fill"></i> Personalised message card</li>
+            </ul>
+            <div class="combo-footer">
+              <span class="combo-price">$79.99 <del>$97.97</del></span>
+              <button class="btn btn-luxury" onclick="addToCart('Premium Gift Box','$79.99','https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=80&q=80')">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING CAROUSEL -->
+<section class="trending-section" id="trending">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col" data-aos="fade-right"><p class="section-eyebrow gold">Hot Right Now</p><h2 class="section-heading light">Trending This Week</h2></div>
+      <div class="col-auto" data-aos="fade-left">
+        <div class="trending-controls">
+          <button class="trend-btn" onclick="scrollTrending(-1)"><i class="bi bi-arrow-left"></i></button>
+          <button class="trend-btn" onclick="scrollTrending(1)"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="trending-track" id="trendingTrack">
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=300&q=80" alt="Guatemala" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 4.9</div>
+          <h6>Guatemala Antigua</h6>
+          <div class="price">$22.99</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=300&q=80" alt="Cold Brew" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 4.8</div>
+          <h6>Cold Brew Concentrate</h6>
+          <div class="price">$16.99</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&q=80" alt="Espresso Cup" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 5.0</div>
+          <h6>Espresso Cup Set</h6>
+          <div class="price">$28.99</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" alt="Grinder" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 4.7</div>
+          <h6>Manual Burr Grinder</h6>
+          <div class="price">$59.99</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80" alt="Kenya AA" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 4.9</div>
+          <h6>Kenya AA Special</h6>
+          <div class="price">$26.99</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=300&q=80" alt="AeroPress" loading="lazy" />
+        <div class="trending-body">
+          <div class="trending-rating"><i class="bi bi-star-fill"></i> 4.8</div>
+          <h6>AeroPress Precision</h6>
+          <div class="price">$38.99</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Verified Reviews</p>
+      <h2 class="section-heading light">What Customers Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="review-card">
+          <div class="review-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="review-text">"The Ethiopian Yirgacheffe is on another level. Jasmine, citrus, floral — it's not just coffee, it's an experience. Will never go back to supermarket beans."</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="Sarah" loading="lazy" />
+            <div>
+              <strong>Sarah M.</strong>
+              <span>Verified Purchase</span>
+              <div class="review-verified"><i class="bi bi-patch-check-fill"></i> Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="review-card" style="border-color:rgba(192,139,92,.3)">
+          <div class="review-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="review-text">"The Barista Pro Bundle transformed my mornings completely. The pour-over kit is beautiful and the beans are exceptional. Best $99 I've ever spent."</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James" loading="lazy" />
+            <div>
+              <strong>James R.</strong>
+              <span>Verified Purchase</span>
+              <div class="review-verified"><i class="bi bi-patch-check-fill"></i> Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="review-card">
+          <div class="review-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="review-text">"Ordered the Gift Box for my husband's birthday — he absolutely loved it. Beautiful packaging and the quality of everything inside was premium."</p>
+          <div class="review-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80" alt="Emma" loading="lazy" />
+            <div>
+              <strong>Emma T.</strong>
+              <span>Verified Purchase</span>
+              <div class="review-verified"><i class="bi bi-patch-check-fill"></i> Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="col-lg-8 mx-auto" data-aos="zoom-in">
+      <div class="newsletter-inner">
+        <div style="font-size:2.5rem;margin-bottom:.75rem">☕</div>
+        <h3>Get 10% Off Your First Order</h3>
+        <p>Join 50,000+ coffee lovers and get exclusive offers, new arrivals, and brewing tips delivered to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email for 10% off..." id="shopNewsletterInput" />
+          <button onclick="shopNewsletter()">Get 10% Off</button>
+        </div>
+        <div class="newsletter-perks">
+          <span class="nl-perk"><i class="bi bi-check2"></i> No spam, ever</span>
+          <span class="nl-perk"><i class="bi bi-check2"></i> Exclusive discounts</span>
+          <span class="nl-perk"><i class="bi bi-check2"></i> Brewing tips & recipes</span>
+          <span class="nl-perk"><i class="bi bi-check2"></i> Early access to new beans</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="section-eyebrow gold">Coffee Lifestyle</p>
+      <h2 class="section-heading light">Inspiring Brews</h2>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up">
+      <div class="gallery-item gi-tall"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="" loading="lazy" /><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400&q=80" alt="" loading="lazy" /><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=400&q=80" alt="" loading="lazy" /><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+      <div class="gallery-item gi-wide"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="" loading="lazy" /><div class="gallery-overlay"><i class="bi bi-instagram"></i></div></div>
+     
+    </div>
+  </div>
+</section>
+
+<!-- WA CTA -->
+<section class="wa-cta-section">
+  <div class="container">
+    <div class="wa-cta-inner" data-aos="zoom-in">
+      <div style="font-size:3rem;margin-bottom:1rem">💬</div>
+      <h3>Need Help Choosing?</h3>
+      <p>Chat with our coffee experts on WhatsApp. We'll help you find the perfect beans, tools, or gift.</p>
+      <a href="https://wa.me/15552345678?text=Hi%20BrewCraft!%20I%20need%20help%20choosing%20products." class="btn-whatsapp" target="_blank">
+        <i class="bi bi-whatsapp"></i> Chat with a Coffee Expert
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="luxury-footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo" href="index.html">☕ BrewCraft</a>
+          <p class="footer-about">Premium coffee products, ethically sourced and expertly crafted for the home barista.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="footer-heading">Shop</h6>
+          <ul class="footer-links">
+            <li><a href="#">Coffee Beans</a></li>
+            <li><a href="#">Mugs & Cups</a></li>
+            <li><a href="#">Brewing Tools</a></li>
+            <li><a href="#">Machines</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Gift Sets</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="footer-heading">Help</h6>
+          <ul class="footer-links">
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6 class="footer-heading">Stay in the Loop</h6>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">10% off your first order + exclusive access.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address" />
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact mt-4">
+            <p><i class="bi bi-geo-alt-fill"></i> 42 Roastery Lane, Coffee District, NY</p>
+            <p><i class="bi bi-telephone-fill"></i> +1 (555) 234-5678</p>
+            <p><i class="bi bi-envelope-fill"></i> shop@brewcraft.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6"><p>© 2024 BrewCraft. All rights reserved.</p></div>
+        <div class="col-md-6 text-md-end"><p>Privacy Policy · Terms · Sitemap</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // NAV + SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  // AOS
+  const aosEls = document.querySelectorAll('[data-aos]');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('aos-animate'), parseInt(e.target.dataset.aosDelay||0));
+      }
+    });
+  }, {threshold:.1,rootMargin:'0px 0px -40px 0px'}).observe = (() => {
+    const o = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          setTimeout(() => e.target.classList.add('aos-animate'), parseInt(e.target.dataset.aosDelay||0));
+          o.unobserve(e.target);
+        }
+      });
+    }, {threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    aosEls.forEach(el => o.observe(el));
+    return o.observe.bind(o);
+  })();
+
+  function showToast(msg){
+    const t = document.getElementById('bcToast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // CART
+  let cart = [];
+  function toggleCart(){
+    document.getElementById('cartOverlay').classList.toggle('open');
+    document.getElementById('cartSidebar').classList.toggle('open');
+  }
+  function addToCart(name, price, img){
+    const priceNum = parseFloat(price.replace('$',''));
+    const existing = cart.find(i => i.name === name);
+    if(existing){ existing.qty++; }
+    else { cart.push({name, price: priceNum, img, qty: 1}); }
+    updateCart();
+    showToast('✓ ' + name + ' added to cart!');
+  }
+  function removeFromCart(idx){
+    cart.splice(idx, 1);
+    updateCart();
+  }
+  function changeQty(idx, delta){
+    cart[idx].qty += delta;
+    if(cart[idx].qty <= 0) cart.splice(idx, 1);
+    updateCart();
+  }
+  function updateCart(){
+    const body = document.getElementById('cartBody');
+    const footer = document.getElementById('cartFooter');
+    const count = cart.reduce((s,i) => s+i.qty, 0);
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    document.getElementById('cartCountBadge').textContent = count;
+    document.getElementById('floatCartCount').textContent = count;
+    if(cart.length === 0){
+      body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty.</p></div>';
+      footer.style.display = 'none';
+    } else {
+      body.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" class="cart-item-img" />
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+            <div class="cart-qty">
+              <button class="qty-btn" onclick="changeQty(${idx},-1)"><i class="bi bi-dash"></i></button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx},1)"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${idx})"><i class="bi bi-trash3"></i></button>
+        </div>`).join('');
+      document.getElementById('cartSubtotal').textContent = '$' + total.toFixed(2);
+      document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+      footer.style.display = 'block';
+    }
+  }
+  function checkout(){ showToast('🎉 Redirecting to checkout...'); }
+
+  // QUICK VIEW
+  let qvQty = 1, qvCurrentName = '', qvCurrentPrice = 0, qvCurrentImg = '';
+  function openQV(title, cat, price, img, rating, desc){
+    qvCurrentName = title; qvCurrentPrice = parseFloat(price.replace('$','')); qvCurrentImg = img; qvQty = 1;
+    document.getElementById('qvTitle').textContent = title;
+    document.getElementById('qvCategory').textContent = cat;
+    document.getElementById('qvPrice').textContent = price;
+    document.getElementById('qvImg').src = img;
+    document.getElementById('qvRating').textContent = rating;
+    document.getElementById('qvDesc').textContent = desc;
+    document.getElementById('qvQtyNum').textContent = '1';
+    document.getElementById('qvNutrition').innerHTML = `
+      <div class="qv-nut-item"><span class="qv-nut-val">250g</span><span class="qv-nut-label">Weight</span></div>
+      <div class="qv-nut-item"><span class="qv-nut-val">Light</span><span class="qv-nut-label">Roast</span></div>
+      <div class="qv-nut-item"><span class="qv-nut-val">Single</span><span class="qv-nut-label">Origin</span></div>
+      <div class="qv-nut-item"><span class="qv-nut-val">Direct</span><span class="qv-nut-label">Trade</span></div>`;
+    document.getElementById('qvModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeQV(){ document.getElementById('qvModal').classList.remove('open'); document.body.style.overflow = ''; }
+  function changeQVQty(d){ qvQty = Math.max(1, qvQty + d); document.getElementById('qvQtyNum').textContent = qvQty; }
+  function addQVToCart(){
+    for(let i=0;i<qvQty;i++) addToCart(qvCurrentName, '$'+qvCurrentPrice.toFixed(2), qvCurrentImg);
+    closeQV();
+  }
+
+  // WISHLIST
+  function toggleWishlist(btn){
+    btn.classList.toggle('wishlisted');
+    const icon = btn.querySelector('i');
+    if(btn.classList.contains('wishlisted')){
+      icon.className = 'bi bi-heart-fill';
+      showToast('♥ Added to wishlist!');
+    } else {
+      icon.className = 'bi bi-heart';
+    }
+  }
+
+  // FILTERS
+  function filterProducts(cat, btn){
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const items = document.querySelectorAll('.shop-item');
+    let count = 0;
+    items.forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    document.getElementById('resultCount').textContent = count;
+  }
+  function filterCat(cat, card){
+    document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active-cat'));
+    card.classList.add('active-cat');
+    const items = document.querySelectorAll('.shop-item');
+    let count = 0;
+    items.forEach(item => {
+      const show = item.dataset.cat === cat;
+      item.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    document.getElementById('resultCount').textContent = count;
+    document.getElementById('product-grid').scrollIntoView({behavior:'smooth'});
+  }
+  function searchProducts(){
+    const q = document.getElementById('productSearch').value.toLowerCase();
+    let count = 0;
+    document.querySelectorAll('.shop-item').forEach(item => {
+      const name = item.querySelector('h6')?.textContent.toLowerCase() || '';
+      const show = !q || name.includes(q);
+      item.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    document.getElementById('resultCount').textContent = count;
+  }
+  function sortProducts(val){
+    const grid = document.getElementById('shopGrid');
+    const items = [...grid.querySelectorAll('.shop-item')];
+    if(val === 'price-asc') items.sort((a,b) => parseFloat(a.dataset.price)-parseFloat(b.dataset.price));
+    else if(val === 'price-desc') items.sort((a,b) => parseFloat(b.dataset.price)-parseFloat(a.dataset.price));
+    else if(val === 'rating') items.sort((a,b) => parseFloat(b.dataset.rating)-parseFloat(a.dataset.rating));
+    items.forEach(i => grid.appendChild(i));
+  }
+
+  // TRENDING
+  function scrollTrending(dir){ document.getElementById('trendingTrack').scrollBy({left:dir*250,behavior:'smooth'}); }
+
+  // NEWSLETTER
+  function shopNewsletter(){
+    const inp = document.getElementById('shopNewsletterInput');
+    if(inp.value && inp.value.includes('@')){ showToast('🎉 10% off code sent to ' + inp.value); inp.value = ''; }
+    else { showToast('⚠ Please enter a valid email.'); }
+  }
+
+  document.querySelectorAll('.footer-newsletter button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = btn.previousElementSibling;
+      if(inp.value && inp.value.includes('@')){ showToast('✓ Subscribed!'); inp.value = ''; }
+    });
+  });
+</script>
+</body>
+</html>
